@@ -12,6 +12,7 @@ This file lists the changes to the code for each release. The release notes for 
 
 - The installer offers to install Docker when Docker is missing on Linux. `--install-docker` installs it with no question. When your user cannot use the Docker socket, the installer uses `sudo` for the docker commands.
 - Extension points for a hosted edition or a plugin: `App\Contracts\Entitlements` can limit dashboard access and new projects, and `DashboardNavigation` and `DashboardBanners` add dashboard links, with an optional icon, and notices. With no extension, nothing changes.
+- A daily task that deletes the failed queue jobs that are older than 30 days. It runs at 07:00 UTC. The first run deletes all the old failed jobs, so retry the jobs that you need before you update.
 
 ### Fixed
 

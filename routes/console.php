@@ -27,6 +27,8 @@ Schedule::command(GenerateWeeklyReports::class)->weeklyOn(1, '9:00');
 
 Schedule::command(CheckSendingDomains::class)->everyTenMinutes()->withoutOverlapping();
 
+Schedule::command('queue:prune-failed --hours=720')->dailyAt('7:00');
+
 // The heartbeats that fp:status and fp:doctor read: one for the scheduler,
 // and one small queued job for the queue worker.
 Schedule::call(function () {
