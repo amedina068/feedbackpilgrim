@@ -23,7 +23,7 @@ All the files use these example values:
 
 The web server must send the dashboard domain and the wildcard of the projects to the app. It must also keep the original `Host` header, because the app finds the project from the host.
 
-The app has one queue, `default`, on the connection that `QUEUE_CONNECTION` sets (`database` or `redis`). It has one scheduled task, `fp:weekly`. Run one queue worker and one scheduler. Use systemd or Supervisor, not both. The Docker image runs both in the container.
+The app has one queue, `default`, on the connection that `QUEUE_CONNECTION` sets (`database` or `redis`). It has four scheduled tasks: `fp:weekly`, `sending-domains:check`, `fp:heartbeat` and `queue:prune-failed`. Run one queue worker and one scheduler. Use systemd or Supervisor, not both. The Docker image runs both in the container.
 
 After each deploy, run `php artisan queue:restart`. The worker stops after its current job, and systemd or Supervisor starts it again with the new code.
 

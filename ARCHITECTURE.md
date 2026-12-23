@@ -443,6 +443,8 @@ thin service layer for metrics and shared traits for cross-cutting concerns.
   `sending-domains:check` (`CheckSendingDomains`) runs every 10 minutes with
   `withoutOverlapping()`. It checks pending domains, and verified domains that had no check in
   the last 24 hours. It skips failed domains.
+  `queue:prune-failed --hours=720` (a Laravel command) runs every day at 07:00 UTC. It deletes the
+  rows of `failed_jobs` that are older than 30 days.
 
 ## Agent-first surface
 
