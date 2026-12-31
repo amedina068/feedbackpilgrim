@@ -41,15 +41,17 @@
               :class="[active ? 'bg-white/5 text-fp-hi' : 'text-fp-mid', 'block px-4 py-2 text-sm']"
             >Least voted</a>
           </menu-item>
-          <menu-item v-slot="{ active }" class="border-t border-white/5" id="posts-form" as="form" action="/posts" method="GET">
-              <input type="hidden" name="sort_by" value="{{ $sortBy }}">
-              <span
+          <form class="border-t border-white/5" action="/posts" method="GET">
+            <input type="hidden" name="sort_by" value="{{ $sortBy }}">
+            <menu-item v-slot="{ active }">
+              <label
                 :class="[active ? 'bg-white/5 text-fp-hi' : 'text-fp-mid', 'flex items-center px-4 py-2 text-sm']"
               >
-                <input onchange="document.querySelector('#posts-form').submit()" @checked(request()->filled('completed')) id="filter-completed-status" name="completed" type="checkbox" class="h-4 w-4 rounded-sm border-white/10 bg-fp-surface text-fp-accent focus:ring-fp-accent/40">
-                <label for="filter-completed-status" class="ml-3 text-sm text-fp-mid">Show completed</label>
-              </span>
-          </menu-item>
+                <input onchange="this.form.submit()" @checked(request()->filled('completed')) name="completed" type="checkbox" class="h-4 w-4 rounded-sm border-white/10 bg-fp-surface text-fp-accent focus:ring-fp-accent/40">
+                <span class="ml-3 text-sm text-fp-mid">Show completed</span>
+              </label>
+            </menu-item>
+          </form>
         </template>
       </base-dropdown>
       @if(auth()->guard('contact')->check() && auth()->guard('contact')->user()->client_id == $client->id)

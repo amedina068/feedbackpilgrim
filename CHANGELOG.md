@@ -23,6 +23,8 @@ This file lists the changes to the code for each release. The release notes for 
 - The installer shows the error of Docker when the image download fails. When your user could not use the Docker socket, the installer said that the daemon did not answer.
 - A **Log out** button in the dashboard sidebar and in the mobile menu. Before, the dashboard had no way to end the session.
 - A new post without a board goes to the first public board. Before, a contact post from the public site or the widget went to a private board when that board came first. If no board is public, the post goes to the first board, and the contact goes back to the post list.
+- The menu on the page of a post changes the status and archives the post, with a mouse and with the keyboard. Before, the menu closed and nothing happened.
+- **Show completed** in the menu of the public posts page works. Before, the menu closed and the list did not change.
 - The status badge on the public posts list, the home page and the post page shows the name of the stage of the post. Before, a post in the "Planned" stage showed "In Progress", and a post in the "Complete" stage showed "Shipped". A post in an open or a closed stage shows no badge, as before.
 
 ## [0.1.0] - 2026-11-25
