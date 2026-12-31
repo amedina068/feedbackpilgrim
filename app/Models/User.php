@@ -103,6 +103,9 @@ class User extends Authenticatable
         return $this->hasMany(Contact::class);
     }
 
+    /**
+     * @return HasOne<Contact, $this>
+     */
     public function contact(): HasOne
     {
         return $this->hasOne(Contact::class);
