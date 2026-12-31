@@ -47,6 +47,15 @@
             @endif
         </div>
 
+        <div>
+            <x-input-label for="profile_current_password" :value="__('Current Password')" />
+            <x-text-input id="profile_current_password" name="current_password" type="password" class="mt-1 block w-full" autocomplete="current-password" aria-describedby="profile_current_password_help" />
+            <p id="profile_current_password_help" class="mt-1 text-sm text-fp-mid">
+                {{ __('Only a new email address needs your current password. We tell the old address about the change.') }}
+            </p>
+            <x-input-error class="mt-2" :messages="$errors->get('current_password')" />
+        </div>
+
         <div class="flex items-center gap-4">
             <x-primary-button>{{ __('Save') }}</x-primary-button>
 

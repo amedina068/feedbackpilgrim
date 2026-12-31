@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Auth;
 
 use App\Models\User;
+use App\Support\KnownDevice;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -13,6 +14,8 @@ use Illuminate\Validation\ValidationException;
 
 class LoginRequest extends FormRequest
 {
+    private const ACCOUNT_TRIES_PER_HOUR = 20;
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -51,7 +54,14 @@ class LoginRequest extends FormRequest
         $attempted = Auth::attemptWhen(
             $this->only('email', 'password'),
             function ($user) use (&$deactivated): bool {
-                $deactivated = $user instanceof User && $user->isDeactivated();
+                // MySQL ignores some characters when it compares an email, and the
+                // login limit does not. So another spelling of the email could
+                // give a stranger more tries.
+                if (! $user instanceof User || Str::lower((string) $this->input('email')) !== Str::lower($user->email)) {
+                    return false;
+                }
+
+                $deactivated = $user->isDeactivated();
 
                 return ! $deactivated;
             },
@@ -60,6 +70,7 @@ class LoginRequest extends FormRequest
 
         if (! $attempted) {
             RateLimiter::hit($this->throttleKey());
+            RateLimiter::hit($this->accountKey(), 3600);
 
             throw ValidationException::withMessages([
                 'email' => $deactivated ? User::DEACTIVATED_MESSAGE : trans('auth.failed'),
@@ -76,6 +87,13 @@ class LoginRequest extends FormRequest
      */
     public function ensureIsNotRateLimited(): void
     {
+        // Many addresses cannot try passwords for one account.
+        if (RateLimiter::tooManyAttempts($this->accountKey(), self::ACCOUNT_TRIES_PER_HOUR)) {
+            event(new Lockout($this));
+
+            throw ValidationException::withMessages(['email' => 'Too many login attempts for this account. Try again later, use a device where you logged in before, or reset your password.']);
+        }
+
         if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
             return;
         }
@@ -98,5 +116,19 @@ class LoginRequest extends FormRequest
     public function throttleKey(): string
     {
         return Str::transliterate(Str::lower($this->input('email')).'|'.$this->ip());
+    }
+
+    /**
+     * The key for the wrong passwords from all addresses. A known device has
+     * its own key, so a stranger cannot lock the owner out.
+     */
+    private function accountKey(): string
+    {
+        $email = (string) $this->input('email');
+        $device = KnownDevice::idFor($this, $email);
+
+        return $device === null
+            ? 'login-account:'.Str::transliterate(Str::lower($email))
+            : 'login-device:'.$device;
     }
 }

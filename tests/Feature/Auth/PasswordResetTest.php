@@ -68,4 +68,18 @@ class PasswordResetTest extends TestCase
             return true;
         });
     }
+
+    public function test_a_reset_form_with_an_error_does_not_keep_the_token_in_the_session(): void
+    {
+        $user = User::factory()->create();
+
+        $this->post('/reset-password', [
+            'token' => 'the-reset-token',
+            'email' => $user->email,
+            'password' => '',
+        ])->assertSessionHasErrors('password');
+
+        $this->assertSame($user->email, session()->getOldInput('email'));
+        $this->assertNull(session()->getOldInput('token'));
+    }
 }

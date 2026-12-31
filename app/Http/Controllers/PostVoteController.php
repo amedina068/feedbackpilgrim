@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Contact;
 use App\Models\Post;
+use App\Rules\UsableContact;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PostVoteController extends Controller
@@ -24,6 +24,7 @@ class PostVoteController extends Controller
 
         $contacts = Contact::query()
             ->where('client_id', $request->attributes->get('fp_client_id'))
+            ->usableBy($request->user()->id)
             ->whereNotIn('id', $votes->pluck('contact_id')->filter()->all())
             ->orderBy('name')
             ->get();
@@ -37,7 +38,7 @@ class PostVoteController extends Controller
             'contact_id' => [
                 'required',
                 'integer',
-                Rule::exists('contacts', 'id')->where('client_id', $request->attributes->get('fp_client_id')),
+                new UsableContact((int) $request->attributes->get('fp_client_id'), $request->user()->id),
             ],
         ]);
 

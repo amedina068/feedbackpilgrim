@@ -3,14 +3,21 @@
 namespace App\Providers;
 
 use App\Contracts\Entitlements;
+use App\Models\User;
 use App\Support\DashboardBanners;
 use App\Support\DashboardNavigation;
+use App\Support\KnownDevice;
 use App\Support\UnlimitedEntitlements;
 use Aws\SesV2\SesV2Client;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Mail\Markdown;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -62,6 +69,29 @@ class AppServiceProvider extends ServiceProvider
         // text cannot add a link to an email.
         Markdown::withSecuredEncoding();
 
+        // A reset recovers a stolen account, and the thief can hold an API
+        // token. The reset form and fp:user:password send this event.
+        Event::listen(fn (PasswordReset $event) => $event->user instanceof User ? $event->user->tokens()->delete() : null);
+
+        // The limit of the login by account does not apply to these devices.
+        Event::listen(function (Login|PasswordReset $event): void {
+            if ($event->user instanceof User) {
+                KnownDevice::remember($event->user);
+            }
+        });
+
+        // The email of the framework, plus one line about the API tokens.
+        ResetPassword::toMailUsing(fn (object $notifiable, #[\SensitiveParameter] string $token): MailMessage => (new MailMessage)
+            ->subject('Reset Password Notification')
+            ->line('You are receiving this email because we received a password reset request for your account.')
+            ->action('Reset Password', route('password.reset', [
+                'token' => $token,
+                'email' => $notifiable->getEmailForPasswordReset(),
+            ]))
+            ->line('This password reset link will expire in '.config('auth.passwords.'.config('auth.defaults.passwords').'.expire').' minutes.')
+            ->line('The new password ends your other sessions and revokes all your API tokens. After the reset, create a new token for each integration that uses one.')
+            ->line('If you did not request a password reset, no further action is required.'));
+
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(120)->by($request->user()?->id ?: $request->ip());
         });
@@ -83,6 +113,12 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('auth-forms', function (Request $request) {
             return Limit::perMinute(10)->by('auth-forms:'.$request->ip());
         });
+
+        // The profile form checks the password only for a new email. A stolen
+        // session must not guess the password there.
+        RateLimiter::for('email-change', fn (Request $request) => $request->user()->isNewEmail($request->input('email'))
+            ? Limit::perMinute(6)->by('email-change:'.$request->user()->id)
+            : Limit::none());
 
         RateLimiter::for('mcp', function (Request $request) {
             $token = $request->user()?->currentAccessToken();

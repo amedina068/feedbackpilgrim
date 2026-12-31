@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Support\KnownDevice;
 use App\Support\LoginLink;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,6 +28,9 @@ class PasswordController extends Controller
         $request->user()->update([
             'password' => Hash::make($validated['password']),
         ]);
+
+        // The new password ends the known devices. This device stays known.
+        KnownDevice::remember($request->user());
 
         $request->session()->forget(LoginLink::SESSION_KEY);
 

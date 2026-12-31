@@ -54,7 +54,7 @@
           @foreach($testimonial->votes as $vote)
           <li class="flex items-center gap-x-3 py-2.5">
             <img class="h-6 w-6 flex-none rounded-full bg-fp-surface outline-solid outline-1 -outline-offset-1 outline-white/10" src="{{ $vote->contact->avatar }}" alt="">
-            <p class="min-w-0 truncate text-sm font-medium text-fp-hi">{{ $vote->contact->name ?? 'N/A' }}</p>
+            <p class="min-w-0 truncate text-sm font-medium text-fp-hi">{{ $vote->contact->public_name }}</p>
           </li>
           @endforeach
           @if($testimonial->votes_count > $testimonial->votes->count())

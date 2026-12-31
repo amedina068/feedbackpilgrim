@@ -140,7 +140,7 @@ Each command accepts `--json` for scripts and agents.
 | `fp:install` | Creates the owner and the first project. Returns a one-time login link. |
 | `fp:token:create` | Makes an API token. `fp:token:list` and `fp:token:revoke` manage the tokens. |
 | `fp:setup-url` | Shows the setup URL again. |
-| `fp:user:password` | Sets a new password for a user. |
+| `fp:user:password` | Sets a new password for a user, revokes the API tokens of the user, and shows a one-time login link. |
 | `fp:mcp:connect` | Prints the line that connects an AI agent. |
 
 Run a command in the container: `docker exec feedbackpilgrim php artisan fp:doctor`.

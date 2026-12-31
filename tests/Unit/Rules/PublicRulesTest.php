@@ -7,6 +7,7 @@ use App\Rules\Public\PostRules;
 use App\Rules\Public\ReleaseNoteRules;
 use App\Rules\Public\TagRules;
 use App\Rules\Public\TestimonialRules;
+use App\Rules\UsableContact;
 use Tests\TestCase;
 
 class PublicRulesTest extends TestCase
@@ -43,10 +44,10 @@ class PublicRulesTest extends TestCase
 
     public function test_testimonial_rules_match_controller(): void
     {
-        $store = TestimonialRules::store(3);
+        $store = TestimonialRules::store(3, 8);
         $this->assertSame('required|string', $store['description']);
         $this->assertSame('required|string|max:255', $store['username']);
-        $this->assertStringContainsString('client_id', $this->stringify($store['contact_id']));
+        $this->assertEquals(['sometimes', 'integer', new UsableContact(3, 8)], $store['contact_id']);
 
         $update = TestimonialRules::update(3);
         $this->assertSame('sometimes|string|max:255', $update['username']);

@@ -38,7 +38,7 @@ class TestimonialController extends Controller
             'contact_id' => $contact?->id,
             'title' => null,
             'description' => $request->description,
-            'username' => $contact ? ($contact->name ?: $contact->email) : 'Anonymous User',
+            'username' => $contact ? $contact->public_name : 'Anonymous User',
             'subtitle' => null,
             'approved_at' => null,
             'rating' => $ratingEnabled ? $request->rating : null,

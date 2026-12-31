@@ -2,14 +2,19 @@
     <div class="sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-4">
         <h1 class="px-4 sm:px-0 text-3xl font-semibold tracking-tight text-fp-hi">{{ $contact->name ?? 'N/A' }}</h1>
-        <a href="{{ route('contacts.impersonate', $contact->id) }}" target="_blank" rel="noopener"
-           class="inline-flex shrink-0 items-center gap-x-1.5 rounded-md bg-fp-surface px-2.5 py-1.5 text-sm font-semibold text-fp-hi ring-1 ring-inset ring-white/10 hover:bg-fp-surface">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4 text-fp-low">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-          </svg>
-          View site as contact
-        </a>
+        @unless ($contact->isIdentityOfAnotherUser(auth()->id()))
+        <form method="POST" action="{{ route('contacts.impersonate', $contact->id) }}" target="_blank" rel="noopener" class="shrink-0">
+          @csrf
+          <button type="submit"
+                  class="inline-flex shrink-0 items-center gap-x-1.5 rounded-md bg-fp-surface px-2.5 py-1.5 text-sm font-semibold text-fp-hi ring-1 ring-inset ring-white/10 hover:bg-fp-surface">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4 text-fp-low">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+            </svg>
+            View site as contact
+          </button>
+        </form>
+        @endunless
       </div>
       <section class="pb-24 pt-6">
         <div class="grid grid-cols-1 gap-x-8 gap-y-10 xl:grid-cols-3">

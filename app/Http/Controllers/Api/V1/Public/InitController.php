@@ -22,8 +22,16 @@ class InitController extends Controller
         $response = [];
 
         if ($request->has('contact') && ! empty($request->contact) && (isset($request->contact['email']) || isset($request->contact['contact']['email']))) {
-            $contact = $this->handleContact($request, $client);
-            $response['auth_url'] = $contact->generateAuthUrl();
+            $user = $request->user();
+            $contact = $this->handleContact($request, $client, $user->id);
+
+            // The host app can send any of its users. When the email belongs to
+            // another user of the project, the answer is the public board, the
+            // same as in the widget. A sign-in link would let the holder of the
+            // token act as that user.
+            $response['auth_url'] = $contact->isIdentityOfAnotherUser($user->id)
+                ? $client->public_site.'/posts'
+                : $contact->generateAuthUrl(madeBy: $user);
         }
 
         return response()->json($response);

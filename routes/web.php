@@ -88,7 +88,7 @@ Route::domain(config('app.host'))->middleware('setupRedirect')->group(function (
             Route::patch('/client', [ClientController::class, 'update'])->name('client.update');
 
             Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-            Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+            Route::patch('/profile', [ProfileController::class, 'update'])->middleware('throttle:email-change')->name('profile.update');
             Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
             Route::get('posts', [PostController::class, 'index'])->name('posts.index');
@@ -145,7 +145,7 @@ Route::domain(config('app.host'))->middleware('setupRedirect')->group(function (
 
             Route::get('contacts', [ContactController::class, 'index'])->name('contacts.index');
             Route::get('contacts/{contactId}', [ContactController::class, 'show'])->name('contacts.show');
-            Route::get('contacts/{contactId}/impersonate', [ContactImpersonationController::class, 'show'])->name('contacts.impersonate');
+            Route::post('contacts/{contactId}/impersonate', [ContactImpersonationController::class, 'store'])->name('contacts.impersonate');
             Route::patch('contacts/{contactId}', [ContactController::class, 'update'])->name('contacts.update');
             Route::get('contacts/{contactId}/edit', [ContactController::class, 'edit'])->name('contacts.edit');
             Route::get('contacts/{contactId}/notes', [ContactNoteController::class, 'edit'])->name('contacts-note.edit');

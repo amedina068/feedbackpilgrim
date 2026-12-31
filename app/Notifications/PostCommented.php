@@ -37,7 +37,7 @@ class PostCommented extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         return $this->post->client->mailSender()->applyTo(new MailMessage)
-            ->line("{$this->comment->contact->name} commented your post: {$this->post->title}.")
+            ->line("{$this->comment->contact->public_name} commented your post: {$this->post->title}.")
             ->action('View post', $notifiable->generateEmailAuthUrl());
     }
 

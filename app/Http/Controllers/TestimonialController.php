@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Client;
 use App\Models\Contact;
 use App\Models\Testimonial;
+use App\Rules\UsableContact;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class TestimonialController extends Controller
 {
@@ -75,7 +75,7 @@ class TestimonialController extends Controller
             'contact_id' => [
                 'nullable',
                 'integer',
-                Rule::exists('contacts', 'id')->where('client_id', $request->attributes->get('fp_client_id')),
+                new UsableContact((int) $request->attributes->get('fp_client_id'), $request->user()->id),
             ],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
@@ -126,7 +126,7 @@ class TestimonialController extends Controller
 
         $contacts = Contact::query()
             ->where('client_id', $request->attributes->get('fp_client_id'))
-            ->whereNull('user_id')
+            ->where(fn ($query) => $query->whereNull('user_id')->orWhere('id', $testimonial->contact_id))
             ->orderBy('email')
             ->get();
 
@@ -151,7 +151,7 @@ class TestimonialController extends Controller
             'contact_id' => [
                 'nullable',
                 'integer',
-                Rule::exists('contacts', 'id')->where('client_id', $request->attributes->get('fp_client_id')),
+                new UsableContact((int) $request->attributes->get('fp_client_id'), $request->user()->id, $testimonial->contact_id),
             ],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],

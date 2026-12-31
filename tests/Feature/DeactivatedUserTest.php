@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Auth\ActiveUserProvider;
+use App\Http\Middleware\EndContactImpersonation;
 use App\Models\Client;
 use App\Models\Contact;
 use App\Models\User;
@@ -246,14 +247,17 @@ class DeactivatedUserTest extends TestCase
         $user = $this->user();
         $owner->clients()->attach($this->client);
         $contact = $user->adminContactFor($this->client);
-        $sessionKey = Auth::guard('contact')->getName();
+        $session = [
+            Auth::guard('contact')->getName() => $contact->id,
+            EndContactImpersonation::SESSION_KEY => $user->id,
+        ];
 
-        $this->withSession([$sessionKey => $contact->id])->get($this->publicUrl('/posts/create'))->assertOk();
+        $this->withSession($session)->get($this->publicUrl('/posts/create'))->assertOk();
 
         $user->deactivate();
         $this->freshRequest();
 
-        $this->withSession([$sessionKey => $contact->id])->get($this->publicUrl('/posts/create'))->assertRedirect();
+        $this->withSession($session)->get($this->publicUrl('/posts/create'))->assertRedirect();
         $this->assertGuest('contact');
     }
 

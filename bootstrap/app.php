@@ -4,6 +4,7 @@ use App\Http\Controllers\CaddyAskController;
 use App\Http\Middleware\AdminContactPublicSiteLoginMiddleware;
 use App\Http\Middleware\AllowIframeMiddleware;
 use App\Http\Middleware\ApiClientMiddleware;
+use App\Http\Middleware\EndContactImpersonation;
 use App\Http\Middleware\EnsureUserIsOwner;
 use App\Http\Middleware\GrabClientIdFromSessionMiddleware;
 use App\Http\Middleware\HasAccessToAppMiddleware;
@@ -23,6 +24,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Foundation\Http\HealthCheck;
 use Illuminate\Http\Request;
+use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -85,9 +87,14 @@ return Application::configure(basePath: dirname(__DIR__))
         // dashboard or the public site. Its priority entry puts it outside
         // `auth`, so that the redirect to the login form also has the headers.
         // The iframe group does not use `web`.
-        $middleware->web(append: [LogoutDeactivatedUser::class, SecurityHeaders::class]);
+        // EndContactImpersonation runs before `auth:contact`, which reads the
+        // contact that it signs out.
+        // AuthenticateSession ends a session when the password of its user
+        // changed after the login.
+        $middleware->web(append: [LogoutDeactivatedUser::class, EndContactImpersonation::class, SecurityHeaders::class, AuthenticateSession::class]);
         $middleware->prependToPriorityList(AuthenticatesRequests::class, LogoutDeactivatedUser::class);
         $middleware->prependToPriorityList(AuthenticatesRequests::class, SecurityHeaders::class);
+        $middleware->prependToPriorityList(AuthenticatesRequests::class, EndContactImpersonation::class);
 
         // Preserve the Laravel 10 API stack: Sanctum stateful + rate limiting.
         $middleware->api(prepend: [
@@ -115,6 +122,10 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        // A form with an error keeps its input in the session, in plain text.
+        // The token of a reset link stays valid after the error.
+        $exceptions->dontFlash('token');
+
         // API clients often send no Accept header. Answer them in JSON anyway,
         // never with a redirect to the login form or an HTML error page.
         $exceptions->shouldRenderJsonWhen(

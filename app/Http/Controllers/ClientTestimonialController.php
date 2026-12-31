@@ -25,10 +25,10 @@ class ClientTestimonialController extends Controller
             )
             ->when(
                 $request->filled('search'),
+                // The username can hold an email, so a guest does not search it.
                 fn ($query) => $query->where(fn ($query) => $query
                     ->where('title', 'LIKE', "%{$request->search}%")
                     ->orWhere('description', 'LIKE', "%{$request->search}%")
-                    ->orWhere('username', 'LIKE', "%{$request->search}%")
                 )
             )
             ->with(['contact'])
@@ -100,7 +100,7 @@ class ClientTestimonialController extends Controller
             'contact_id' => $contact->id,
             'title' => $request->title,
             'description' => $request->description,
-            'username' => $contact->name ?? $contact->email,
+            'username' => $contact->public_name,
             'subtitle' => null,
         ];
 
