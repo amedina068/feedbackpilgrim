@@ -13,7 +13,8 @@ class ReleaseNoteController extends PublicApiController
 {
     public function index(Request $request): JsonResponse
     {
-        $releaseNotes = (new ListReleaseNotes)($this->clientContext($request), $request->all());
+        $releaseNotes = (new ListReleaseNotes)($this->clientContext($request), $request->all())
+            ->withQueryString();
 
         return response()->json($releaseNotes);
     }

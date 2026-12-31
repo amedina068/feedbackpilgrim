@@ -41,6 +41,10 @@ class ListContacts
             $query->orderBy($sortBy, $this->sortDirection($input));
         }
 
+        // The id makes the order unique. Without it, a record can be on two
+        // pages or on no page when more records have the same sort value.
+        $query->orderBy('id', $this->sortDirection($input));
+
         $contacts = $query->paginate($this->perPage($input), ['*'], 'page', $this->page($input));
         $contacts->getCollection()->transform(fn ($contact) => ContactPresenter::present($contact));
 

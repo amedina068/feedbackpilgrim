@@ -20,6 +20,7 @@ This file lists the changes to the code for each release. The release notes for 
 
 ### Fixed
 
+- In each list of the public API, `next_page_url` and the other page links keep `per_page`, the filters and the order. Before, the links had only the page number, so an export that followed them lost records. When more records have the same sort value, each record is on one page only.
 - `fp:status` shows the version of the Docker image, for example `0.2.0`. Before, it showed `1.0.0+no-version-set`. An image that you build from a clone shows `dev`.
 - The installer shows the error of Docker when the image download fails. When your user could not use the Docker socket, the installer said that the daemon did not answer.
 - The kanban board at `/board` shows its columns and posts. Before, the page was empty below **Manage statuses**.

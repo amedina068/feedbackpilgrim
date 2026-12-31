@@ -51,6 +51,10 @@ class ListPosts
             $query->orderBy($sortBy, $this->sortDirection($input));
         }
 
+        // The id makes the order unique. Without it, a record can be on two
+        // pages or on no page when more records have the same sort value.
+        $query->orderBy('id', $this->sortDirection($input));
+
         return $query->paginate($this->perPage($input), ['*'], 'page', $this->page($input));
     }
 }
