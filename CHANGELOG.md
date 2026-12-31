@@ -14,6 +14,10 @@ This file lists the changes to the code for each release. The release notes for 
 - Extension points for a hosted edition or a plugin: `App\Contracts\Entitlements` can limit dashboard access and new projects, and `DashboardNavigation` and `DashboardBanners` add dashboard links, with an optional icon, and notices. With no extension, nothing changes.
 - A daily task that deletes the failed queue jobs that are older than 30 days. It runs at 07:00 UTC. The first run deletes all the old failed jobs, so retry the jobs that you need before you update.
 
+### Security
+
+- The Composer packages with published security advisories are updated. The list includes `laravel/framework`, `symfony/*`, `guzzlehttp/guzzle`, `spatie/laravel-medialibrary` and `egulias/email-validator`. If you run Feedback Pilgrim from the source, run `composer install` after the update.
+
 ### Fixed
 
 - The installer shows the error of Docker when the image download fails. When your user could not use the Docker socket, the installer said that the daemon did not answer.

@@ -94,6 +94,18 @@ class AdminHttpRouteTest extends TestCase
         $this->assertSame($this->owner->id, $entry['user']['id']);
     }
 
+    public function test_an_owner_with_a_session_and_no_token_is_refused(): void
+    {
+        $this->enableAdminRoute();
+
+        $this->actingAs($this->owner)->postJson('/mcp/admin', [
+            'jsonrpc' => '2.0',
+            'id' => 1,
+            'method' => 'tools/list',
+            'params' => [],
+        ])->assertForbidden();
+    }
+
     public function test_product_and_legacy_tokens_are_refused(): void
     {
         $this->enableAdminRoute();
