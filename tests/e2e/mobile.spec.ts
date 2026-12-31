@@ -1,4 +1,4 @@
-import { clickAndWaitForLoad, expect, logInAsOwner, publicSite, test, type Page } from './support/test';
+import { clickAndWaitForLoad, expect, logInAsOwner, publicSite, test, type Locator, type Page } from './support/test';
 
 const width = 360;
 
@@ -11,6 +11,13 @@ test.beforeEach(async ({ page }) => {
 /** Fails when the page is wider than the screen. */
 async function expectNoSideScroll(page: Page): Promise<void> {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+}
+
+/** Fails when the text goes out of the box of its element. */
+async function expectTextFits(element: Locator): Promise<void> {
+    const overflow = await element.evaluate((node) => node.scrollWidth - node.clientWidth);
+
+    expect(overflow).toBeLessThanOrEqual(0);
 }
 
 test('a tap on a tag name checks that tag', async ({ page }) => {
@@ -47,14 +54,14 @@ test('a long title and a long URL wrap', async ({ page }) => {
 
     const path = new URL(page.url()).pathname;
 
-    await expect(page.getByRole('heading', { level: 1, name: title })).toBeInViewport({ ratio: 1 });
+    await expectTextFits(page.getByRole('heading', { level: 1, name: title }));
     await expect(page.getByRole('link', { name: 'Edit', exact: true })).toBeInViewport({ ratio: 1 });
     await expectNoSideScroll(page);
 
     await clickAndWaitForLoad(page, page.getByRole('button', { name: 'Publish' }));
 
     await page.goto('/posts');
-    await expect(page.getByRole('heading', { name: title })).toBeInViewport({ ratio: 1 });
+    await expectTextFits(page.getByRole('heading', { name: title }));
 
     for (const publicPath of ['/posts', path]) {
         await page.goto(publicSite(publicPath));

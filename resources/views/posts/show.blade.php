@@ -1,10 +1,10 @@
 <x-app-layout>
     <div class="sm:px-6 lg:px-8">
-      <div class="flex items-baseline justify-between sm:border-b border-white/5 pb-4">
-        <div class="flex min-w-0 items-baseline space-x-4">
-          <div class="min-w-0">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-baseline sm:justify-between sm:border-b border-white/5 pb-4">
+        <div class="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-2 px-4 sm:flex-nowrap sm:px-0">
+          <div class="w-full min-w-0 sm:w-auto">
             <div>
-              <h1 class="wrap-break-word px-4 sm:px-0 text-3xl font-semibold tracking-tight text-fp-hi">{{ $post->title }}</h1>
+              <h1 class="wrap-break-word text-3xl font-semibold tracking-tight text-fp-hi">{{ $post->title }}</h1>
             </div> 
             @if($post->published_at)
               <p class="text-sm text-fp-mid">Published at {{ $post->published_at->format('H:i \o\n M jS, Y') }}</p>
