@@ -7,12 +7,12 @@
     <div class="mt-8 flex items-center gap-x-4">
       <x-vote-form :model="$post" :client="$client" />
       <div class="flex min-w-0 flex-wrap items-center gap-3">
-        <h1 class="text-2xl font-semibold tracking-tight text-fp-hi sm:text-3xl">{{ $post->title }}</h1>
+        <h1 class="min-w-0 wrap-break-word text-2xl font-semibold tracking-tight text-fp-hi sm:text-3xl">{{ $post->title }}</h1>
         <x-public.post-status :post="$post" />
       </div>
     </div>
     <div class="mt-8 flex flex-col md:flex-row md:space-x-8">
-      <div class="min-w-0 flex-1">
+      <div class="min-w-0 flex-1 wrap-break-word">
         <div class="prose prose-invert max-w-full">
           <x-markdown>{{ $post->content }}</x-markdown>
         </div>
