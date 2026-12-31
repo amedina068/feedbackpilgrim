@@ -28,6 +28,26 @@ async function select(page: Page, name: string, device: 'mouse' | 'keyboard'): P
     await loaded;
 }
 
+/** The path of the post that a test published. */
+let published: string | null = null;
+
+// The public home page shows the last five posts, and other tests read it. This
+// also runs after a failed test, and it does not use the menu.
+test.afterEach(async ({ page }) => {
+    if (published === null) {
+        return;
+    }
+
+    await page.goto(published);
+    published = null;
+
+    const unpublish = page.getByRole('button', { name: 'Unpublish' });
+
+    if (await unpublish.isVisible()) {
+        await clickAndWaitForLoad(page, unpublish);
+    }
+});
+
 for (const device of ['mouse', 'keyboard'] as const) {
     /** Opens the menu that has this button. */
     const open = async (page: Page, button: string) => {
@@ -73,6 +93,7 @@ for (const device of ['mouse', 'keyboard'] as const) {
 
         await logInAsOwner(page);
         const path = await createPost(page, title);
+        published = path;
         await clickAndWaitForLoad(page, page.getByRole('button', { name: 'Publish' }));
         await page.goto(path);
         await open(page, 'Open options');
@@ -88,8 +109,14 @@ for (const device of ['mouse', 'keyboard'] as const) {
         await select(page, 'Show completed', device);
         await expect(post).toBeVisible();
 
+        // A sort keeps the completed posts in the list, and the filter keeps the sort.
         await open(page, 'Newest');
-        await select(page, 'Show completed', device);
+        await select(page, 'Oldest', device);
+        await expect(post).toBeVisible();
+
+        await open(page, 'Oldest');
+        await select(page, 'Hide completed', device);
         await expect(post).toHaveCount(0);
+        await expect(page.getByRole('button', { name: 'Oldest' })).toBeVisible();
     });
 }

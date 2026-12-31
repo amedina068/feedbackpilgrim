@@ -41,17 +41,12 @@
               :class="[active ? 'bg-white/5 text-fp-hi' : 'text-fp-mid', 'block px-4 py-2 text-sm']"
             >Least voted</a>
           </menu-item>
-          <form class="border-t border-white/5" action="/posts" method="GET">
-            <input type="hidden" name="sort_by" value="{{ $sortBy }}">
-            <menu-item v-slot="{ active }">
-              <label
-                :class="[active ? 'bg-white/5 text-fp-hi' : 'text-fp-mid', 'flex items-center px-4 py-2 text-sm']"
-              >
-                <input onchange="this.form.submit()" @checked(request()->filled('completed')) name="completed" type="checkbox" class="h-4 w-4 rounded-sm border-white/10 bg-fp-surface text-fp-accent focus:ring-fp-accent/40">
-                <span class="ml-3 text-sm text-fp-mid">Show completed</span>
-              </label>
-            </menu-item>
-          </form>
+          <menu-item v-slot="{ active }">
+            <a
+              href="/posts?{{ Arr::query(['sort_by' => $sortBy] + (request()->filled('completed') ? [] : ['completed' => 'on'])) }}"
+              :class="[active ? 'bg-white/5 text-fp-hi' : 'text-fp-mid', 'block border-t border-white/5 px-4 py-2 text-sm']"
+            >{{ request()->filled('completed') ? 'Hide completed' : 'Show completed' }}</a>
+          </menu-item>
         </template>
       </base-dropdown>
       @if(auth()->guard('contact')->check() && auth()->guard('contact')->user()->client_id == $client->id)
