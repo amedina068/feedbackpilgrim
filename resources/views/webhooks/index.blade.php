@@ -35,7 +35,7 @@
 
                         <div>
                             <label for="url-{{ $webhook->id }}" class="block text-sm font-medium text-fp-mid">Endpoint URL</label>
-                            <input id="url-{{ $webhook->id }}" type="url" name="url" value="{{ $webhook->url }}" class="mt-1.5 block w-full rounded-md border-0 py-1.5 text-sm text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-fp-accent" required>
+                            <input id="url-{{ $webhook->id }}" type="url" name="url" value="{{ $webhook->url }}" class="mt-1.5 block w-full rounded-md border-0 py-1.5 text-sm bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-fp-accent" required>
                         </div>
 
                         <fieldset>
@@ -104,7 +104,7 @@
             <h3 class="text-sm font-semibold text-fp-hi">Add endpoint</h3>
             <div>
                 <label for="new-url" class="block text-sm font-medium text-fp-mid">Endpoint URL</label>
-                <input id="new-url" type="url" name="url" placeholder="https://example.com/webhook" class="mt-1.5 block w-full rounded-md border-0 py-1.5 text-sm text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-inset focus:ring-fp-accent" required>
+                <input id="new-url" type="url" name="url" placeholder="https://example.com/webhook" class="mt-1.5 block w-full rounded-md border-0 py-1.5 text-sm bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-inset focus:ring-fp-accent" required>
             </div>
             <fieldset>
                 <legend class="text-sm font-medium text-fp-mid">Events</legend>
@@ -117,7 +117,7 @@
                     @endforeach
                 </div>
             </fieldset>
-            <button type="submit" class="rounded-md bg-fp-accent px-3 py-2 text-sm font-semibold text-white hover:bg-fp-accent focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Create webhook</button>
+            <button type="submit" class="rounded-md bg-fp-accent-strong px-3 py-2 text-sm font-semibold text-white hover:bg-fp-accent-strong-hover focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Create webhook</button>
         </form>
     </div>
 </x-settings.layout>

@@ -26,9 +26,14 @@
   --color-fp-line-strong: #363b44;
   --color-fp-hi: #f2f4f7;
   --color-fp-mid: #a9b0bc;
-  --color-fp-low: #6b7280;
+  --color-fp-low: #808795;
   --color-fp-accent: #4f8cff;
   --color-fp-accent-hover: #6ba0ff;
+  /* The backgrounds of buttons with white text. White on fp-accent is only 3.2:1, and on fp-danger 3.7:1. */
+  --color-fp-accent-strong: #2b6be6;
+  --color-fp-accent-strong-hover: #2560d3;
+  --color-fp-danger-strong: #c93c32;
+  --color-fp-danger-strong-hover: #b8332a;
   --color-fp-success: #3fb68b;
   --color-fp-warning: #e0a23c;
   --color-fp-danger: #e5564b;
@@ -72,4 +77,13 @@
     [v-cloak] {
         display: none !important;
     }
+}
+
+/* The nord theme of highlight.js has comments of 1.7:1 and numbers of 4.4:1. */
+.hljs .hljs-comment {
+  color: #a5b0c5;
+}
+
+.hljs .hljs-number {
+  color: #c79fc0;
 }

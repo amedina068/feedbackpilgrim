@@ -7,7 +7,7 @@
     <div class="mt-8 flex items-center gap-x-4">
       <x-generic-vote-form :model="$testimonial" :client="$client" />
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h1 class="text-2xl font-semibold tracking-tight text-fp-hi sm:text-3xl">{{ $testimonial->title }}</h1>
+        <h1 class="text-2xl font-semibold tracking-tight text-fp-hi sm:text-3xl">{{ $testimonial->title ?: 'Testimonial by '.$testimonial->display_username }}</h1>
         @if(! $testimonial->approved_at)
           <span class="inline-flex items-center rounded-md bg-fp-warning/10 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wide text-fp-warning ring-1 ring-inset ring-fp-warning/20">Pending review</span>
         @endif
@@ -49,7 +49,7 @@
         </div>
       </div>
       <div class="mt-8 w-full md:mt-0 md:w-72">
-        <h4 class="text-sm font-medium text-fp-mid">Voters</h4>
+        <h2 class="text-sm font-medium text-fp-mid">Voters</h2>
         <ul role="list" class="mt-2 divide-y divide-white/5">
           @foreach($testimonial->votes as $vote)
           <li class="flex items-center gap-x-3 py-2.5">

@@ -1,6 +1,6 @@
 <template>
   <section class="flex flex-col">
-    <h3 class="px-4 py-4 text-lg font-semibold text-fp-hi sm:px-6">{{ title }}</h3>
+    <h2 class="px-4 py-4 text-lg font-semibold text-fp-hi sm:px-6">{{ title }}</h2>
 
     <ol v-if="contacts.length" role="list" class="divide-y divide-white/5 border-t border-white/5">
       <li

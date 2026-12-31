@@ -18,9 +18,9 @@
                         class="size-2.5 shrink-0 rounded-full"
                         :style="{ backgroundColor: stage.color }"
                     ></span>
-                    <h3 class="text-sm font-semibold text-fp-hi">
+                    <h2 class="text-sm font-semibold text-fp-hi">
                         {{ stage.name }}
-                    </h3>
+                    </h2>
                     <span
                         class="ml-auto rounded-full bg-fp-surface px-2 py-0.5 text-xs font-medium text-fp-low ring-1 ring-inset ring-white/10"
                     >
@@ -45,13 +45,13 @@
                         <li
                             class="cursor-grab rounded-lg bg-fp-surface p-3 ring-1 ring-white/10 transition hover:ring-white/10 active:cursor-grabbing"
                         >
-                            <h4 class="text-sm font-semibold text-fp-hi">
+                            <h3 class="text-sm font-semibold text-fp-hi">
                                 <a
                                     :href="`/posts/${post.id}`"
                                     class="hover:text-fp-accent"
                                     >{{ post.title }}</a
                                 >
-                            </h4>
+                            </h3>
                             <p class="mt-1 line-clamp-2 text-sm text-fp-mid">
                                 {{ post.content }}
                             </p>

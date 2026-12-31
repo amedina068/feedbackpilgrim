@@ -16,7 +16,7 @@
         </form>
     </div>
 
-    <div class="mt-6 overflow-x-auto rounded-lg ring-1 ring-white/5">
+    <div class="relative mt-6 overflow-x-auto rounded-lg ring-1 ring-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent" role="region" aria-label="Users" tabindex="0">
         <table class="min-w-full divide-y divide-white/5 text-sm">
             <thead class="bg-fp-surface">
                 <tr>

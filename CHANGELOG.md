@@ -20,6 +20,11 @@ This file lists the changes to the code for each release. The release notes for 
 
 ### Fixed
 
+- The form fields of the dashboard have a dark background. Before, some fields showed light text on a white background, for example the filters, the board names and the notes.
+- The content of posts, release notes and notes in the dashboard has light text. Before, the text was dark gray on a dark background.
+- The dashboard, the public site, the login, the setup, the documentation and the widget pass the automatic accessibility checks of axe for WCAG 2.2 AA. The changes include the contrast of small text and of buttons, the order of the headings, the names of form fields, and keyboard access to long code blocks.
+- The API reference, the testimonials and the instance users no longer scroll to the side on a phone.
+- A testimonial without a title has a heading with the name of its author.
 - The installer shows the error of Docker when the image download fails. When your user could not use the Docker socket, the installer said that the daemon did not answer.
 - A **Log out** button in the dashboard sidebar and in the mobile menu. Before, the dashboard had no way to end the session.
 - A new post without a board goes to the first public board. Before, a contact post from the public site or the widget went to a private board when that board came first. If no board is public, the post goes to the first board, and the contact goes back to the post list.

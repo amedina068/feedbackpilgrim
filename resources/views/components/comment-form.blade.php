@@ -7,5 +7,5 @@
   @error('content')
     <p class="text-sm font-medium text-fp-danger">{{ $message }}</p>
   @enderror
-  <button type="submit" class="self-end rounded-md bg-fp-accent px-3 py-2 text-sm font-medium text-white hover:bg-fp-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Post</button>
+  <button type="submit" class="self-end rounded-md bg-fp-accent-strong px-3 py-2 text-sm font-medium text-white hover:bg-fp-accent-strong-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Post</button>
 </form>

@@ -22,7 +22,7 @@
 </head>
 <body class="bg-white text-gray-900 antialiased">
     <header class="sticky top-0 z-30 border-b border-gray-200 bg-white/85 backdrop-blur-sm">
-        <div class="mx-auto flex max-w-(--breakpoint-2xl) items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <div class="mx-auto flex max-w-(--breakpoint-2xl) flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3.5 sm:px-6">
             <div class="flex items-center gap-6">
                 <a href="{{ route('documentation') }}" class="text-base font-bold tracking-tight">Feedback Pilgrim</a>
                 <nav class="flex items-center gap-5 text-sm font-medium" aria-label="Documentation sections">

@@ -15,7 +15,7 @@
                             <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                                 <span class="font-mono text-xs text-violet-700">{{ $row['type'] }}</span>
                                 @if (! empty($row['nullable']))
-                                    <span class="text-[11px] text-gray-400">nullable</span>
+                                    <span class="text-[11px] text-gray-500">nullable</span>
                                 @endif
                             </div>
                             @if (! empty($row['enum']))

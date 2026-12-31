@@ -20,7 +20,7 @@
     <div class="mt-12 flex items-center justify-between">
       <h2 class="text-sm font-medium text-fp-mid">Latest posts</h2>
       @if(auth()->guard('contact')->check() && auth()->guard('contact')->user()->client_id == $client->id)
-        <a href="/posts/create" class="inline-flex items-center rounded-md bg-fp-accent px-3 py-2 text-sm font-medium text-white hover:bg-fp-accent-hover focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">New post</a>
+        <a href="/posts/create" class="inline-flex items-center rounded-md bg-fp-accent-strong px-3 py-2 text-sm font-medium text-white hover:bg-fp-accent-strong-hover focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">New post</a>
       @endif
     </div>
 

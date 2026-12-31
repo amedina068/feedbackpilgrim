@@ -10,8 +10,8 @@
       <section class="pb-24 pt-6">
         <div>
           <div>
-            <div role="list" class="overflow-hidden bg-fp-surface ring-1 ring-white/10 sm:rounded-xl">
-              <dl class="divide-y divide-white/5">
+            <div class="overflow-hidden bg-fp-surface ring-1 ring-white/10 sm:rounded-xl">
+              <div class="divide-y divide-white/5">
                 <div class="pb-8">
                   <x-comment-form action="/posts/{{ $post->id }}/comments" />
                 </div>
@@ -35,7 +35,7 @@
                   </div>
                 @empty
                 @endforelse
-              </dl>
+              </div>
             </div>
           </div>
         </div>

@@ -23,7 +23,7 @@
       {{-- Header --}}
       <header class="sticky top-0 z-20 border-b border-fp-line/70 bg-fp-base/80 backdrop-blur-sm">
         <nav class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 lg:px-8" aria-label="Global">
-          <a href="/" aria-label="Homepage" class="-m-1.5 flex items-center gap-2 p-1.5">
+          <a href="/" class="-m-1.5 flex items-center gap-2 p-1.5">
             <span class="flex size-7 items-center justify-center rounded-md bg-fp-accent/15 font-mono text-sm font-semibold text-fp-accent">fp</span>
             <span class="font-mono text-sm font-medium tracking-tight text-fp-hi">feedbackpilgrim</span>
           </a>
@@ -54,9 +54,9 @@
               <p class="mx-auto mt-6 max-w-[48ch] text-lg text-pretty text-fp-mid">A feedback board that you run on your own server. Sort feature requests by the revenue of the customers who ask for them.</p>
               <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 @if (\App\Support\Registration::isOpen())
-                  <a href="{{ route('register') }}" class="w-full rounded-md bg-fp-accent px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-fp-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent sm:w-auto">Create an account</a>
+                  <a href="{{ route('register') }}" class="w-full rounded-md bg-fp-accent-strong px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-fp-accent-strong-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent sm:w-auto">Create an account</a>
                 @else
-                  <a href="{{ route('login') }}" class="w-full rounded-md bg-fp-accent px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-fp-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent sm:w-auto">Log in</a>
+                  <a href="{{ route('login') }}" class="w-full rounded-md bg-fp-accent-strong px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-fp-accent-strong-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent sm:w-auto">Log in</a>
                 @endif
                 <a href="{{ route('documentation') }}" class="text-sm font-medium text-fp-mid hover:text-fp-hi">Read the docs &rarr;</a>
               </div>
@@ -175,7 +175,7 @@ docker compose exec web php artisan fp:install</code></pre>
       {{-- Footer --}}
       <footer class="border-t border-fp-line">
         <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-12 sm:flex-row sm:items-center lg:px-8">
-          <a href="/" aria-label="Homepage" class="flex items-center gap-2">
+          <a href="/" class="flex items-center gap-2">
             <span class="flex size-7 items-center justify-center rounded-md bg-fp-accent/15 font-mono text-sm font-semibold text-fp-accent">fp</span>
             <span class="font-mono text-sm font-medium tracking-tight text-fp-hi">feedbackpilgrim</span>
           </a>

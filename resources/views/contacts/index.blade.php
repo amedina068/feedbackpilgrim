@@ -7,7 +7,7 @@
         <div class="py-6">
           <div>
             <label for="sort_by" class="block text-sm font-medium leading-6 text-fp-hi">Sort</label>
-            <select id="sort_by" name="sort_by" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent sm:text-sm sm:leading-6">
+            <select id="sort_by" name="sort_by" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent sm:text-sm sm:leading-6">
               <option @selected((request()->sort_by ?? 'ltv__DESC') == 'ltv__DESC') value="ltv__DESC">Highest LTV</option>
               <option @selected((request()->sort_by ?? 'ltv__ASC') == 'ltv__ASC') value="ltv__ASC">Lowest LTV</option>
               <option @selected((request()->sort_by ?? 'mrr__DESC') == 'mrr__DESC') value="mrr__DESC">Highest MRR</option>
@@ -32,7 +32,7 @@
         @foreach($attributes as $attribute)
           <div class="border-t border-white/5 py-6">
             <label for="filter-attribute-{{ $attribute->name }}" class="block text-sm font-medium leading-6 text-fp-hi">{{ ucfirst($attribute->name) }}</label>
-            <input type="text" id="filter-attribute-{{ $attribute->name }}" name="attributes[{{ $attribute->name }}]" value="{{ request()->input("attributes.{$attribute->name}", '') }}" placeholder="Filter by {{ $attribute->name }}" class="mt-2 block w-full rounded-md border-0 py-1.5 text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-inset focus:ring-fp-accent sm:text-sm sm:leading-6">
+            <input type="text" id="filter-attribute-{{ $attribute->name }}" name="attributes[{{ $attribute->name }}]" value="{{ request()->input("attributes.{$attribute->name}", '') }}" placeholder="Filter by {{ $attribute->name }}" class="mt-2 block w-full rounded-md border-0 py-1.5 bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-inset focus:ring-fp-accent sm:text-sm sm:leading-6">
           </div>
         @endforeach
         <div class="flex justify-end">

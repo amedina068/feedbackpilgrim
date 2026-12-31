@@ -8,6 +8,7 @@ use App\Models\Post;
 use App\Models\ReleaseNote;
 use App\Models\Stage;
 use App\Models\Tag;
+use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -75,6 +76,25 @@ class E2eSeeder extends Seeder
             'title' => 'Version 2.0 is out',
             'content' => 'This release adds boards and a new roadmap.',
             'published_at' => now(),
+        ]);
+
+        Testimonial::factory()->create([
+            'client_id' => $client->id,
+            'contact_id' => $customer->id,
+            'description' => 'We answer each customer in one place now.',
+            'rating' => 5,
+            'username' => 'ada',
+            'approved_at' => now(),
+        ]);
+
+        Testimonial::factory()->create([
+            'client_id' => $client->id,
+            'contact_id' => $customer->id,
+            'title' => 'Fast answers',
+            'description' => 'The team answers in one day.',
+            'rating' => 4,
+            'username' => 'ada',
+            'approved_at' => null,
         ]);
     }
 

@@ -1,9 +1,5 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-fp-hi leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+    <h1 class=\"sr-only\">{{ __('Profile') }}</h1>
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">

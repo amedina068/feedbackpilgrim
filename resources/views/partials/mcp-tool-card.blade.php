@@ -12,6 +12,6 @@
             @include('partials.api-properties', ['rows' => $tool['params']])
         </div>
     @else
-        <p class="mt-3 text-sm text-gray-400">No parameters.</p>
+        <p class="mt-3 text-sm text-gray-500">No parameters.</p>
     @endif
 </article>

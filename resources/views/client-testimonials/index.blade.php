@@ -8,7 +8,7 @@
     Testimonials
     <x-slot:actions>
       @if(auth()->guard('contact')->check() && auth()->guard('contact')->user()->client_id == $client->id)
-        <a href="/testimonials/create" class="inline-flex items-center rounded-md bg-fp-accent px-3 py-2 text-sm font-medium text-white hover:bg-fp-accent-hover focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">New testimonial</a>
+        <a href="/testimonials/create" class="inline-flex items-center rounded-md bg-fp-accent-strong px-3 py-2 text-sm font-medium text-white hover:bg-fp-accent-strong-hover focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">New testimonial</a>
       @endif
     </x-slot:actions>
   </x-public.heading>
@@ -36,7 +36,9 @@
         </span>
       </div>
 
-      <h2 class="mb-2 text-base font-medium text-fp-hi">{{ $testimonial->title }}</h2>
+      @if($testimonial->title)
+        <h2 class="mb-2 text-base font-medium text-fp-hi">{{ $testimonial->title }}</h2>
+      @endif
 
       <p class="mb-4 line-clamp-3 text-sm text-fp-mid">{{ $testimonial->description }}</p>
 
@@ -72,7 +74,7 @@
 
   @if($testimonials->isEmpty())
     <div class="py-16 text-center">
-      <h3 class="text-sm font-medium text-fp-hi">No testimonials yet</h3>
+      <p class="text-sm font-medium text-fp-hi">No testimonials yet</p>
       <p class="mt-1 text-sm text-fp-low">Be the first to share your experience.</p>
       @if(auth()->guard('contact')->check() && auth()->guard('contact')->user()->client_id == $client->id)
         <div class="mt-6">
