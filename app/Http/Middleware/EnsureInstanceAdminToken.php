@@ -34,16 +34,18 @@ class EnsureInstanceAdminToken
         $user = $request->user();
         $token = $user?->currentAccessToken();
 
-        if (! $user instanceof User || ! $token instanceof PersonalAccessToken || ! self::allows($user, $token)) {
+        if (! $user instanceof User || ! self::allows($user, $token)) {
             return response()->json(['message' => self::MESSAGE, 'error' => 'insufficient_ability'], 403);
         }
 
         return $next($request);
     }
 
-    private static function allows(User $user, PersonalAccessToken $token): bool
+    /** A session user has a TransientToken, which is not a real token. */
+    private static function allows(User $user, mixed $token): bool
     {
-        return array_values((array) $token->abilities) === [ApiTokens::INSTANCE_ADMIN]
+        return $token instanceof PersonalAccessToken
+            && array_values((array) $token->abilities) === [ApiTokens::INSTANCE_ADMIN]
             && $token->expires_at !== null
             && $token->created_at !== null
             && $token->expires_at->lessThanOrEqualTo($token->created_at->copy()->addDays(ApiTokens::ADMIN_MAX_DAYS)->addMinute())
