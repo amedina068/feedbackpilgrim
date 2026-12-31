@@ -125,6 +125,13 @@ RUN rm -rf storage/app \
     && ln -s /data/storage/app storage/app \
     && composer dump-autoload --no-dev --optimize --no-interaction
 
+# The version that fp:status shows. The publish workflow gives the
+# version of the release. A local build has the version "dev", or a value that
+# you set with --build-arg APP_VERSION=1.2.3. These lines are near the end, so
+# that a new version does not build the other layers again.
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
+
 VOLUME /data
 
 EXPOSE 8080 80 443

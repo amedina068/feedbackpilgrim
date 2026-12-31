@@ -20,6 +20,7 @@ This file lists the changes to the code for each release. The release notes for 
 
 ### Fixed
 
+- `fp:status` shows the version of the Docker image, for example `0.2.0`. Before, it showed `1.0.0+no-version-set`. An image that you build from a clone shows `dev`.
 - The installer shows the error of Docker when the image download fails. When your user could not use the Docker socket, the installer said that the daemon did not answer.
 - A **Log out** button in the dashboard sidebar and in the mobile menu. Before, the dashboard had no way to end the session.
 - A new post without a board goes to the first public board. Before, a contact post from the public site or the widget went to a private board when that board came first. If no board is public, the post goes to the first board, and the contact goes back to the post list.
