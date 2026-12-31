@@ -1,6 +1,6 @@
 @props(['post', 'client'])
 
-<li class="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-6">
+<li class="flex wrap-anywhere flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-6">
   <div class="flex min-w-0 flex-1 items-center gap-x-4">
     <x-vote-form :model="$post" :client="$client" />
     <div class="min-w-0 flex-1">

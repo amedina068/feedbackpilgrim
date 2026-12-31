@@ -22,6 +22,8 @@ This file lists the changes to the code for each release. The release notes for 
 
 - The installer shows the error of Docker when the image download fails. When your user could not use the Docker socket, the installer said that the daemon did not answer.
 - A **Log out** button in the dashboard sidebar and in the mobile menu. Before, the dashboard had no way to end the session.
+- On a phone, the tags of the post form no longer cover each other. Before, a tap on the end of a tag name could check the next tag.
+- On a phone, a long word or a long URL wraps in the post list and on the post page, in the dashboard and on the public site. Before, the page became wider than the screen.
 - A new post without a board goes to the first public board. Before, a contact post from the public site or the widget went to a private board when that board came first. If no board is public, the post goes to the first board, and the contact goes back to the post list.
 - The status badge on the public posts list, the home page and the post page shows the name of the stage of the post. Before, a post in the "Planned" stage showed "In Progress", and a post in the "Complete" stage showed "Shipped". A post in an open or a closed stage shows no badge, as before.
 

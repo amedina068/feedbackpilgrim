@@ -41,7 +41,7 @@
                   </div>
                   <div class="max-w-4xl">
                     <x-base.label for="title">Tags</x-base.label>
-                    <div class="grid grid-cols-4 mt-2 gap-x-4 gap-y-4 w-full">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 mt-2 wrap-break-word gap-x-4 gap-y-4 w-full">
                       @foreach($tags as $tag)
                       <div class="flex items-start gap-x-3">
                         <input

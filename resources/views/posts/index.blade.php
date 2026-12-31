@@ -121,7 +121,7 @@
               <div>
                   <ul role="list" class="divide-y divide-white/5 overflow-hidden">
                     @forelse($posts as $post)
-                      <li class="relative gap-x-6">
+                      <li class="relative gap-x-6 wrap-break-word">
                         <a href="/posts/{{ $post->id }}" class="block p-4 hover:bg-fp-surface sm:px-6">
                           <div class="md:flex md:items-center md:justify-between">
                             <div>
