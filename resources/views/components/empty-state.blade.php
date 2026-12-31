@@ -6,7 +6,7 @@
     @endisset
 
     <div class="flex flex-col gap-y-1">
-        <h3 class="text-sm font-medium text-fp-hi">{{ $title }}</h3>
+        <p class="text-sm font-medium text-fp-hi">{{ $title }}</p>
         @if ($description)
             <p class="text-sm text-fp-mid">{{ $description }}</p>
         @endif

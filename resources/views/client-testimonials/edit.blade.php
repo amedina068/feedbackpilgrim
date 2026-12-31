@@ -49,7 +49,7 @@
         </div>
         <div class="flex max-w-2xl justify-end gap-x-3">
           <a href="/testimonials/{{ $testimonial->id }}" class="rounded-md bg-fp-surface px-3 py-2 text-sm font-medium text-fp-hi ring-1 ring-inset ring-white/10 hover:bg-fp-elevated">Cancel</a>
-          <button type="submit" class="rounded-md bg-fp-accent px-3 py-2 text-sm font-medium text-white hover:bg-fp-accent-hover focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Save</button>
+          <button type="submit" class="rounded-md bg-fp-accent-strong px-3 py-2 text-sm font-medium text-white hover:bg-fp-accent-strong-hover focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Save</button>
         </div>
       </div>
     </form>

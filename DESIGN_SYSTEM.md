@@ -23,17 +23,21 @@ Feedback Pilgrim looks like a fast, plain tool that a developer built: dense, da
 /* Text */
 --text-hi:      #F2F4F7   /* primary */
 --text-mid:     #A9B0BC   /* secondary */
---text-low:     #6B7280   /* muted, meta */
+--text-low:     #808795   /* muted, meta */
 
 /* Brand accent — one confident color, used sparingly */
---accent:       #4F8CFF   /* "pilgrim blue" — links, primary action, vote-active */
+--accent:       #4F8CFF   /* "pilgrim blue" — links, vote-active */
 --accent-hover: #6BA0FF
 --accent-quiet: #4F8CFF1A /* 10% tint for backgrounds */
+--accent-strong:       #1F6CFF /* fill behind white text: primary buttons */
+--accent-strong-hover: #0A5CF5
 
 /* Semantic */
 --success: #3FB68B
 --warning: #E0A23C
 --danger:  #E5564B
+--danger-strong:       #E03225 /* fill behind white text: danger buttons */
+--danger-strong-hover: #C92B1F
 --vote:    #4F8CFF   /* upvote active = accent */
 ```
 
@@ -56,7 +60,7 @@ Feedback Pilgrim looks like a fast, plain tool that a developer built: dense, da
 - The neutral ramp is custom (warm near-black), not Tailwind `gray-*`/`slate-*`. If you must reach for a Tailwind default neutral, use `zinc-*` or `neutral-*`, never `gray`/`slate`.
 - The accent is blue, never indigo (indigo is the generic SaaS default we are avoiding).
 - **Dividers use opacity, not solid hex** — `border-white/5` (dark) / `border-gray-950/5` (light), not a flat `--border` line, so dividers sit correctly on any surface.
-- Verify contrast: body text and meta must hit WCAG AA (4.5:1) against their surface; `--text-low` is for non-essential meta only. The light-mode `--accent` is darkened so accent-colored text/links pass AA on white.
+- Verify contrast: body text and meta must hit WCAG AA (4.5:1) against their surface; `--text-low` is for non-essential meta only. White text on `--accent` or `--danger` does not pass, so a solid button uses `--accent-strong` or `--danger-strong`. The light-mode `--accent` is darkened so accent-colored text/links pass AA on white.
 
 ### Type
 
@@ -93,7 +97,7 @@ Feedback Pilgrim looks like a fast, plain tool that a developer built: dense, da
 - **Status chip:** mono uppercase 12 with `tracking-wide`, tinted bg (semantic color @ ~10%). `OPEN / PLANNED / IN PROGRESS / SHIPPED`. Honest, plain words — not "Under Consideration."
 - **Customer-value badge (the differentiator — make it prominent):** a mono `$MRR` / `LTV` tag on every feedback author, tinted by tier. This is the headline feature of FP. A reader sees "$500/mo" next to one request and "$0" next to the loudest one. Make it legible and ever-present, not a flashy flourish. A roadmap **sort-by-revenue** control is the signature interaction. Badges with an icon use asymmetric padding (`pl-1 pr-2` for a leading icon), never symmetric.
 - **Roadmap/WIP board:** three calm columns, same cards, drag = fast. No celebratory confetti.
-- **Buttons:** primary = solid `--accent`, 14/500, `--radius-sm`, no gradient. Secondary = `--border` outline, transparent bg. Ghost for tertiary. **One primary per view** (treat a modal as its own view). Secondary buttons must never out-contrast the primary. App-UI buttons are compact (`text-sm`, ~28–38px tall); max two button heights across the app, ≥6px apart.
+- **Buttons:** primary = solid `--accent-strong`, 14/500, `--radius-sm`, no gradient. Secondary = `--border` outline, transparent bg. Ghost for tertiary. **One primary per view** (treat a modal as its own view). Secondary buttons must never out-contrast the primary. App-UI buttons are compact (`text-sm`, ~28–38px tall); max two button heights across the app, ≥6px apart.
 - **Destructive actions ("Delete", "Remove"):** use a *secondary/muted* style by default — only promote to a solid danger-colored primary inside a dedicated confirm dialog where deleting is the primary action.
 - **Changelog/release notes:** dated entries, mono dates, plain prose. The changelog shows that the product is active.
 - **Data table (admin users):** `ring-1 ring-white/5` container, `bg-fp-surface` header row with mono uppercase 12 labels and `tracking-wide`, `divide-white/5` rows. Status is a word in a mono chip (`ACTIVE`, `DEACTIVATED`), never only a color. A row action that removes access uses the secondary outline style and asks `confirm()` first.

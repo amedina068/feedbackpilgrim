@@ -1,24 +1,4 @@
-import { clickAndWaitForLoad, expect, logInAsOwner, test, type Page } from './support/test';
-
-/**
- * Opens the public site as the seeded contact Ada Lovelace. The dashboard
- * link "View site as contact" opens a signed sign-in link in a new tab.
- */
-async function openPublicSiteAsAda(page: Page): Promise<Page> {
-    await logInAsOwner(page);
-
-    await page.goto('/contacts');
-    await page.getByRole('link', { name: 'Ada Lovelace' }).click();
-
-    const popupPromise = page.waitForEvent('popup');
-    await page.getByRole('link', { name: 'View site as contact' }).click();
-    const site = await popupPromise;
-
-    await expect(site).toHaveURL(/^http:\/\/demo\.localhost:\d+\/posts$/);
-    await site.waitForLoadState();
-
-    return site;
-}
+import { clickAndWaitForLoad, expect, openPublicSiteAsAda, test } from './support/test';
 
 test.describe('a contact on the public site', () => {
     test('votes for a post and removes the vote', async ({ page }) => {

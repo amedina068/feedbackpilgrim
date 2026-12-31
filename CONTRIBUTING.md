@@ -158,6 +158,8 @@ Playwright starts the app for the tests. First it writes `.env.e2e` from `.env.e
 - To use a fixed port, set `E2E_PORT`.
 - If `bootstrap/cache/config.php` exists, the run stops. Run `php artisan config:clear`, then run the tests again.
 - The tests block each request to a host that is not the test server. Mail goes to the log.
+- `accessibility.spec.ts` runs axe on the public pages, the login, the setup and the dashboard, at desktop width and at phone width. When you add a page, add its path to this file. When axe finds a fault, correct it. If a fault must stay, name its rule, its element and the reason in the call of `expectAccessible`.
+- Playwright starts a second server with an empty database for the setup page. To use a fixed port for it, set `E2E_SETUP_PORT`.
 - The specs use role, label and text selectors. They wait for the page load event before they type, because Vue renders the page again when it mounts.
 
 ## Commits and pull requests

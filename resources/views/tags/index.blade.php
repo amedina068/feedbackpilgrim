@@ -29,9 +29,9 @@
                           </div>
                           <div>
                             <div class="mt-2 flex justify-between items-baseline space-x-2">
-                              <h3 class="text-base text-fp-hi font-semibold">
+                              <h2 class="text-base text-fp-hi font-semibold">
                                 {{ $tag->title }}
-                              </h3>
+                              </h2>
                               <div class="flex space-x-4 items-center">
                                 <div class="inline-flex items-center space-x-2">
                                   <span class="text-sm text-fp-mid">{{ $tag->posts_count }}</span>

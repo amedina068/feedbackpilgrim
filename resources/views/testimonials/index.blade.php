@@ -7,11 +7,11 @@
         <div class="py-6">
           <div>
             <label for="search" class="block text-sm font-medium leading-6 text-fp-hi">Search</label>
-            <input id="search" name="search" type="search" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent sm:text-sm sm:leading-6" value="{{ request()->search }}">
+            <input id="search" name="search" type="search" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent sm:text-sm sm:leading-6" value="{{ request()->search }}">
           </div>
           <div>
             <label for="status" class="block text-sm font-medium leading-6 text-fp-hi">Status</label>
-            <select id="status" name="status" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent sm:text-sm sm:leading-6">
+            <select id="status" name="status" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent sm:text-sm sm:leading-6">
               <option @selected(request()->status == '') value="">All</option>
               <option @selected(request()->status == 'approved') value="approved">Approved</option>
               <option @selected(request()->status == 'pending') value="pending">Pending</option>
@@ -25,7 +25,7 @@
     </x-drawer>
 
     <div class="sm:px-6 lg:px-8">
-      <div class="flex items-baseline justify-between sm:border-b border-white/5 pb-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-y-4 sm:border-b border-white/5 pb-4">
         <h1 class="px-4 sm:px-0 text-3xl font-semibold tracking-tight text-fp-hi">Testimonials</h1>
 
         <div class="space-x-4 px-4 sm:px-0 flex items-center">
@@ -89,9 +89,9 @@
                                 </div>
                                 <div>
                                   <div class="mt-2 md:flex md:items-center md:space-x-2">
-                                    <h3 class="text-base text-fp-hi font-semibold">
-                                      {{ $testimonial->title }}
-                                    </h3>
+                                    <h2 class="text-base text-fp-hi font-semibold">
+                                      {{ $testimonial->title ?: 'Testimonial by '.$testimonial->display_username }}
+                                    </h2>
                                     @if($testimonial->is_approved)
                                       <span class="inline-flex items-center gap-x-1.5 rounded-full px-1.5 py-0.5 text-xs font-medium text-fp-success">
                                         <svg class="h-1.5 w-1.5 fill-fp-success" viewBox="0 0 6 6" aria-hidden="true">

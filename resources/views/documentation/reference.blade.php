@@ -13,17 +13,17 @@
         'DELETE' => 'bg-rose-50 text-rose-700 ring-rose-600/20',
     ];
     $methodText = [
-        'GET' => 'text-emerald-600',
+        'GET' => 'text-emerald-700',
         'POST' => 'text-blue-600',
-        'PATCH' => 'text-amber-600',
-        'PUT' => 'text-amber-600',
+        'PATCH' => 'text-amber-700',
+        'PUT' => 'text-amber-700',
         'DELETE' => 'text-rose-600',
     ];
     $statusTone = fn (string $s) => $s[0] === '2' ? 'text-emerald-700' : ($s[0] === '4' || $s[0] === '5' ? 'text-rose-700' : 'text-gray-700');
 @endphp
 <x-docs.shell title="{{ $info['title'] ?? 'API Reference' }}" active="reference">
     <x-slot:actions>
-        <span class="hidden rounded-full bg-gray-100 px-2 py-0.5 font-mono text-[11px] text-gray-500 sm:inline">v{{ $info['version'] ?? '1' }}</span>
+        <span class="hidden rounded-full bg-gray-100 px-2 py-0.5 font-mono text-[11px] text-gray-600 sm:inline">v{{ $info['version'] ?? '1' }}</span>
         <a href="{{ route('documentation.openapi.download') }}" class="text-gray-600 hover:text-gray-900">OpenAPI&nbsp;spec</a>
     </x-slot:actions>
 
@@ -32,7 +32,7 @@
         <aside class="sticky top-15 hidden h-[calc(100vh-3.75rem)] w-60 shrink-0 overflow-y-auto border-r border-gray-200 px-4 py-8 lg:block">
             <nav class="space-y-7 text-sm" aria-label="Reference navigation">
                 <div>
-                    <p class="px-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Getting started</p>
+                    <p class="px-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500">Getting started</p>
                     <ul class="mt-2 space-y-0.5">
                         <li><a href="#overview" class="block rounded-md px-2 py-1.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900">Overview</a></li>
                         <li><a href="#authentication" class="block rounded-md px-2 py-1.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900">Authentication</a></li>
@@ -41,7 +41,7 @@
                 </div>
                 @foreach ($groups as $group)
                     <div>
-                        <p class="px-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">{{ $group['name'] }}</p>
+                        <p class="px-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500">{{ $group['name'] }}</p>
                         <ul class="mt-2 space-y-0.5">
                             @foreach ($group['operations'] as $op)
                                 <li>
@@ -56,7 +56,7 @@
                 @endforeach
                 @if (count($mcpTools))
                     <div>
-                        <p class="px-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">MCP server</p>
+                        <p class="px-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500">MCP server</p>
                         <ul class="mt-2 space-y-0.5">
                             <li><a href="#mcp" class="block rounded-md px-2 py-1.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900">Overview</a></li>
                             @foreach ($mcpTools as $tool)
@@ -66,7 +66,7 @@
                     </div>
                 @endif
                 <div>
-                    <p class="px-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Schemas</p>
+                    <p class="px-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500">Schemas</p>
                     <ul class="mt-2 space-y-0.5">
                         @foreach ($schemas as $schema)
                             <li><a href="#schema-{{ $schema['name'] }}" class="block rounded-md px-2 py-1.5 font-mono text-[13px] text-gray-600 hover:bg-gray-50 hover:text-gray-900">{{ $schema['name'] }}</a></li>
@@ -90,7 +90,7 @@
                     </p>
                     <div class="mt-6 flex flex-col gap-3 rounded-2xl border border-gray-200 bg-gray-50 p-5 sm:flex-row sm:items-center sm:justify-between">
                         <div>
-                            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Base URL</p>
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Base URL</p>
                             <code class="mt-0.5 block break-all font-mono text-sm text-gray-900">{{ $baseUrl }}</code>
                         </div>
                         <a href="{{ route('documentation.openapi.download') }}" class="shrink-0 rounded-lg border border-gray-300 bg-white px-3 py-2 text-center text-sm font-medium text-gray-700 hover:border-gray-400">Download OpenAPI&nbsp;3.1</a>
@@ -150,7 +150,7 @@
                                     <div class="min-w-0 space-y-6">
                                         @if (count($op['parameters']))
                                             <div>
-                                                <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">Parameters</h4>
+                                                <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">Parameters</h4>
                                                 <div class="overflow-hidden rounded-xl border border-gray-200">
                                                     <table class="w-full border-collapse text-sm">
                                                         <tbody class="divide-y divide-gray-100">
@@ -158,13 +158,13 @@
                                                                 <tr class="align-top">
                                                                     <td class="w-2/5 py-3 pl-4 pr-3">
                                                                         <code class="font-mono text-[13px] font-semibold text-gray-900">{{ $param['name'] }}</code>
-                                                                        <div class="mt-0.5 text-[11px] text-gray-400">{{ $param['in'] }}@if ($param['required']) · <span class="text-rose-600">required</span>@endif</div>
+                                                                        <div class="mt-0.5 text-[11px] text-gray-500">{{ $param['in'] }}@if ($param['required']) · <span class="text-rose-600">required</span>@endif</div>
                                                                     </td>
                                                                     <td class="py-3 pl-3 pr-4">
                                                                         <div class="flex flex-wrap items-center gap-2">
                                                                             <span class="font-mono text-xs text-violet-700">{{ $param['type'] }}</span>
                                                                             @if (! is_null($param['default']))
-                                                                                <span class="text-[11px] text-gray-400">default <code class="text-gray-600">{{ var_export($param['default'], true) }}</code></span>
+                                                                                <span class="text-[11px] text-gray-500">default <code class="text-gray-600">{{ var_export($param['default'], true) }}</code></span>
                                                                             @endif
                                                                         </div>
                                                                         @if (! empty($param['enum']))
@@ -188,7 +188,7 @@
 
                                         @if ($op['body'])
                                             <div>
-                                                <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
+                                                <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
                                                     Body parameters
                                                     @if ($op['body']['required'])<span class="ml-1 text-rose-600">required</span>@endif
                                                 </h4>
@@ -197,7 +197,7 @@
                                         @endif
 
                                         <div>
-                                            <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">Responses</h4>
+                                            <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">Responses</h4>
                                             <div class="overflow-hidden rounded-xl border border-gray-200">
                                                 <table class="w-full border-collapse text-sm">
                                                     <tbody class="divide-y divide-gray-100">
@@ -267,7 +267,7 @@
                     </div>
 
                     <div class="mt-8 grid gap-8 lg:grid-cols-2">
-                        <div class="space-y-4">
+                        <div class="min-w-0 space-y-4">
                             <div>
                                 <h3 class="text-lg font-semibold text-gray-900">Connecting</h3>
                                 <p class="mt-1.5 leading-relaxed text-gray-600">
@@ -278,7 +278,7 @@
                             </div>
                             @include('partials.api-code', ['title' => 'Client configuration', 'code' => $mcpClientConfig])
                         </div>
-                        <div class="space-y-4">
+                        <div class="min-w-0 space-y-4">
                             @include('partials.api-request', ['examples' => [['label' => 'tools/call', 'lang' => 'json', 'code' => $mcpExampleCall]]])
                             @include('partials.api-response', ['status' => '200', 'code' => $mcpExampleResponse])
                             @include('partials.api-response', ['status' => 'error', 'code' => $mcpExampleError])
@@ -314,9 +314,9 @@
                 </div>
             </section>
 
-            <footer class="mt-16 max-w-3xl border-t border-gray-200 pt-8 text-sm text-gray-400">
-                New here? Start with the <a href="{{ route('documentation') }}" class="text-blue-600 hover:text-blue-800">Guides</a>,
-                or grab a token in your <a href="{{ route('settings.index') }}" class="text-blue-600 hover:text-blue-800">Settings</a>.
+            <footer class="mt-16 max-w-3xl border-t border-gray-200 pt-8 text-sm text-gray-500">
+                New here? Start with the <a href="{{ route('documentation') }}" class="text-blue-600 underline hover:text-blue-800">Guides</a>,
+                or grab a token in your <a href="{{ route('settings.index') }}" class="text-blue-600 underline hover:text-blue-800">Settings</a>.
             </footer>
         </main>
     </div>

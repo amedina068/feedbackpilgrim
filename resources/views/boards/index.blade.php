@@ -16,7 +16,7 @@
                         <form action="{{ route('boards.update', $board) }}" method="POST" class="flex flex-1 flex-wrap items-center gap-3">
                             @csrf
                             @method('PATCH')
-                            <input type="text" name="name" value="{{ $board->name }}" aria-label="Board name" class="w-48 rounded-md border-0 py-1.5 text-sm text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent" required>
+                            <input type="text" name="name" value="{{ $board->name }}" aria-label="Board name" class="w-48 rounded-md border-0 py-1.5 text-sm bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent" required>
                             <span class="inline-flex items-center rounded-md bg-fp-surface px-2 py-1 text-xs font-medium text-fp-mid ring-1 ring-inset ring-white/10">{{ $board->posts_count }} {{ Str::plural('post', $board->posts_count) }}</span>
                             <label class="flex items-center gap-2 text-sm text-fp-mid">
                                 <input type="hidden" name="is_public" value="0">
@@ -38,13 +38,13 @@
 
                 <form action="{{ route('boards.store') }}" method="POST" class="flex flex-wrap items-center gap-3 pt-4">
                     @csrf
-                    <input type="text" name="name" placeholder="New board" aria-label="New board name" class="w-48 rounded-md border-0 py-1.5 text-sm text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-fp-accent" required>
+                    <input type="text" name="name" placeholder="New board" aria-label="New board name" class="w-48 rounded-md border-0 py-1.5 text-sm bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-fp-accent" required>
                     <label class="flex items-center gap-2 text-sm text-fp-mid">
                         <input type="hidden" name="is_public" value="0">
                         <input type="checkbox" name="is_public" value="1" checked class="h-4 w-4 rounded-sm border-white/10 text-fp-accent focus:ring-fp-accent">
                         Public
                     </label>
-                    <button type="submit" class="rounded-md bg-fp-accent px-2.5 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent">Add board</button>
+                    <button type="submit" class="rounded-md bg-fp-accent-strong px-2.5 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent-strong-hover">Add board</button>
                 </form>
             </div>
 

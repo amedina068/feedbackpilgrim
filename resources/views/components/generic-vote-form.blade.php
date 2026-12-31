@@ -10,7 +10,7 @@
     <input type="hidden" name="model_id" value="{{ $model->id }}">
     <button
       type="submit"
-      aria-label="{{ $hasVoted ? 'Remove your vote' : 'Upvote' }}"
+      aria-label="{{ $hasVoted ? 'Remove your vote' : 'Upvote' }}, {{ $votesCount }} {{ Str::plural('vote', $votesCount) }}"
       aria-pressed="{{ $hasVoted ? 'true' : 'false' }}"
       class="relative flex w-12 flex-col items-center gap-0.5 rounded-md px-2 py-1.5 ring-1 ring-inset focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent {{ $hasVoted ? 'bg-fp-accent/10 text-fp-accent ring-fp-accent/40' : 'text-fp-mid ring-white/10 hover:bg-white/5 hover:text-fp-hi' }}"
     >

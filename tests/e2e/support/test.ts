@@ -34,6 +34,11 @@ export function publicSite(path = '/'): string {
     return `http://demo.localhost:${process.env.E2E_PORT}${path}`;
 }
 
+/** A URL on the second test server, which has no user. It shows the first-run setup. */
+export function setupSite(path = '/'): string {
+    return `http://localhost:${process.env.E2E_SETUP_PORT}${path}`;
+}
+
 /**
  * Clicks a link or a submit button and waits for the load event of the next
  * page. Vue mounts on #app and renders the page again, and that clears the
@@ -53,4 +58,24 @@ export async function logInAsOwner(page: Page): Promise<void> {
     await page.getByRole('button', { name: 'Log in' }).click();
 
     await expect(page.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeVisible();
+}
+
+/**
+ * Opens the public site as the seeded contact Ada Lovelace. The dashboard
+ * link "View site as contact" opens a signed sign-in link in a new tab.
+ */
+export async function openPublicSiteAsAda(page: Page): Promise<Page> {
+    await logInAsOwner(page);
+
+    await page.goto('/contacts');
+    await page.getByRole('link', { name: 'Ada Lovelace' }).click();
+
+    const popupPromise = page.waitForEvent('popup');
+    await page.getByRole('link', { name: 'View site as contact' }).click();
+    const site = await popupPromise;
+
+    await expect(site).toHaveURL(/^http:\/\/demo\.localhost:\d+\/posts$/);
+    await site.waitForLoadState();
+
+    return site;
 }

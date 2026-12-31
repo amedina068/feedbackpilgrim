@@ -12,19 +12,19 @@
 </head>
 <body class="h-full font-inter bg-fp-base text-fp-hi antialiased font-features-['cv02','cv03','cv04','cv11']">
 
-<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
+<main class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
   <div class="sm:mx-auto sm:w-full sm:max-w-sm">
     <a href="/" class="flex items-center justify-center gap-2">
       <span class="flex h-7 w-7 items-center justify-center rounded-md bg-fp-accent/15 font-mono text-sm font-semibold text-fp-accent">fp</span>
       <span class="font-mono text-sm font-medium tracking-tight text-fp-hi">feedbackpilgrim</span>
     </a>
-    <h2 class="mt-10 text-center text-2xl font-semibold leading-9 tracking-tight text-fp-hi">{{ $title ?? 'Sign in to your account' }}</h2>
+    <h1 class="mt-10 text-center text-2xl font-semibold leading-9 tracking-tight text-fp-hi">{{ $title ?? 'Sign in to your account' }}</h1>
   </div>
 
   <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
     {{ $slot }}
   </div>
-</div>
+</main>
 
 </body>
 </html>

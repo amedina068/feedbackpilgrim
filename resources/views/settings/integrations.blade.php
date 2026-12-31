@@ -29,10 +29,10 @@
                     <label for="slack_webhook_url" class="block text-sm font-medium text-fp-mid">Incoming webhook URL</label>
                     <input id="slack_webhook_url" type="url" name="slack_webhook_url" value="{{ old('slack_webhook_url', $slackWebhookUrl) }}"
                         placeholder="https://hooks.slack.com/services/..."
-                        class="mt-1.5 block w-full rounded-md border-0 py-1.5 text-sm text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-inset focus:ring-fp-accent">
+                        class="mt-1.5 block w-full rounded-md border-0 py-1.5 text-sm bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-inset focus:ring-fp-accent">
                     <p class="mt-1.5 text-xs text-fp-low">Create one in Slack under <span class="font-medium">Apps &rarr; Incoming Webhooks</span>. Leave blank to disable.</p>
                 </div>
-                <button type="submit" class="rounded-md bg-fp-accent px-3 py-2 text-sm font-semibold text-white hover:bg-fp-accent focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Save Slack settings</button>
+                <button type="submit" class="rounded-md bg-fp-accent-strong px-3 py-2 text-sm font-semibold text-white hover:bg-fp-accent-strong-hover focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Save Slack settings</button>
             </form>
         </section>
     </div>

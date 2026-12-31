@@ -1,4 +1,6 @@
 <x-guest-layout>
+    <x-slot:title>Choose a new password</x-slot:title>
+
     <form method="POST" action="{{ route('password.store') }}">
         @csrf
 

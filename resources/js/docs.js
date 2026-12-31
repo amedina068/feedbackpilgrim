@@ -6,6 +6,7 @@ import php from 'highlight.js/lib/languages/php'
 import python from 'highlight.js/lib/languages/python'
 import ruby from 'highlight.js/lib/languages/ruby'
 import 'highlight.js/styles/github-dark.css'
+import { watchScrollableCode } from './scrollable-code'
 
 hljs.registerLanguage('bash', bash)
 hljs.registerLanguage('javascript', javascript)
@@ -28,7 +29,7 @@ function setLanguage(lang) {
         tab.classList.toggle('border-gray-300', active)
         tab.classList.toggle('text-gray-100', active)
         tab.classList.toggle('border-transparent', !active)
-        tab.classList.toggle('text-gray-500', !active)
+        tab.classList.toggle('text-gray-400', !active)
     })
 
     document.querySelectorAll('[data-code-card] .code-pane[data-lang]').forEach((pane) => {
@@ -65,5 +66,6 @@ function handleClick(event) {
 
 document.addEventListener('DOMContentLoaded', () => {
     highlightAll()
+    watchScrollableCode()
     document.addEventListener('click', handleClick)
 })

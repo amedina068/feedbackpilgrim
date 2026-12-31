@@ -57,20 +57,20 @@
                       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.25" stroke="currentColor" class="w-6 text-fp-low h-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
                       </svg>
-                      <h3 class="text-lg font-semibold leading-7 text-fp-hi">
+                      <h2 class="text-lg font-semibold leading-7 text-fp-hi">
                         Latest Activity
-                      </h3>
+                      </h2>
                     </div>
                   </div>
                 </div>
                 <div class="border-t border-white/5">
-                  <dl class="divide-y divide-white/5">
+                  <div class="divide-y divide-white/5">
                     @forelse($latestActivities as $activity)
                       <x-activity-item :activity="$activity" />
                     @empty
                       <p class="text-center py-4 text-sm text-fp-mid">No activity yet</p>
                     @endforelse
-                  </dl>
+                  </div>
                 </div>
               </div>
             </div>
@@ -83,9 +83,9 @@
                         <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd" />
                       </svg>
 
-                      <h3 class="text-lg font-semibold leading-7 text-fp-hi">
+                      <h2 class="text-lg font-semibold leading-7 text-fp-hi">
                         Get Started
-                      </h3>
+                      </h2>
                     </div>
                   </div>
                   <div class="px-4 py-5 sm:p-6 text-sm text-fp-mid">
@@ -134,9 +134,9 @@
                       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.25" stroke="currentColor" class="w-6 text-fp-low h-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                       </svg>
-                      <h3 class="text-lg font-semibold leading-7 text-fp-hi">
+                      <h2 class="text-lg font-semibold leading-7 text-fp-hi">
                         Latest Posts
-                      </h3>
+                      </h2>
                     </div>
                   </div>
                 </div>
@@ -231,9 +231,9 @@
                       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.25" stroke="currentColor" class="w-6 text-fp-low h-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                       </svg>
-                      <h3 class="text-lg font-semibold leading-7 text-fp-hi">
+                      <h2 class="text-lg font-semibold leading-7 text-fp-hi">
                         Latest Contacts
-                      </h3>
+                      </h2>
                     </div>
                   </div>
                 </div>
@@ -258,14 +258,14 @@
                       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.25" stroke="currentColor" class="w-6 text-fp-low h-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.068.157 2.148.279 3.238.364.466.037.893.281 1.153.671L12 21l2.652-3.978c.26-.39.687-.634 1.153-.67 1.09-.086 2.17-.208 3.238-.365 1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
                       </svg>
-                      <h3 class="text-lg font-semibold leading-7 text-fp-hi">
+                      <h2 class="text-lg font-semibold leading-7 text-fp-hi">
                         Latest Comments
-                      </h3>
+                      </h2>
                     </div>
                   </div>
                 </div>
                 <div class="border-t border-white/5">
-                  <dl class="divide-y divide-white/5">
+                  <div class="divide-y divide-white/5">
                     @forelse($latestComments as $comment)
                       <div class="px-4 sm:px-6 py-4 ">
                         <p class="text-xs text-fp-low">
@@ -276,9 +276,9 @@
                         </p>
                       </div>
                     @empty
-                      <h3 class="text-center py-12 text-sm font-semibold text-fp-hi">No Comments yet</h3>
+                      <p class="text-center py-12 text-sm font-semibold text-fp-hi">No Comments yet</p>
                     @endforelse
-                  </dl>
+                  </div>
                 </div>
               </div>
               </div>

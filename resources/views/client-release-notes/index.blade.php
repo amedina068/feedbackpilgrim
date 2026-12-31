@@ -12,7 +12,7 @@
     @empty
     <li class="py-16">
       <div class="text-center">
-        <h3 class="text-sm font-medium text-fp-hi">No release notes yet</h3>
+        <p class="text-sm font-medium text-fp-hi">No release notes yet</p>
         <p class="mt-1 text-sm text-fp-low">Updates will show up here once they ship.</p>
       </div>
     </li>

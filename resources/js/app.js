@@ -13,6 +13,7 @@ window.hljs = hljs
 window.Quill = Quill
 
 import { createApp } from 'vue'
+import { watchScrollableCode } from './scrollable-code'
 import { serverTemplateDelimiters } from './server-template'
 
 import BaseDropdown from './components/BaseDropdown.vue'
@@ -53,3 +54,5 @@ const app = createApp({
 
 app.config.compilerOptions.delimiters = serverTemplateDelimiters
 app.mount('#app')
+
+document.addEventListener('DOMContentLoaded', () => watchScrollableCode())
