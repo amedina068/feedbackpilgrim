@@ -7,6 +7,7 @@ use App\Models\Contact;
 use App\Models\Post;
 use App\Models\Stage;
 use App\Models\Tag;
+use App\Rules\UsableContact;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -137,7 +138,7 @@ class PostController extends Controller
             'contact_id' => [
                 'integer',
                 'nullable',
-                Rule::exists('contacts', 'id')->where('client_id', $request->attributes->get('fp_client_id')),
+                new UsableContact((int) $request->attributes->get('fp_client_id'), $request->user()->id),
             ],
             'title' => ['required', 'string'],
             'content' => ['string', 'nullable'],
@@ -179,6 +180,7 @@ class PostController extends Controller
 
         $contacts = Contact::query()
             ->where('client_id', $request->attributes->get('fp_client_id'))
+            ->where(fn ($query) => $query->usableBy($request->user()->id)->orWhere('id', $post->contact_id))
             ->orderBy('email')
             ->get();
 
@@ -189,11 +191,15 @@ class PostController extends Controller
 
     public function update(Request $request, $postId)
     {
+        $post = Post::query()
+            ->where('client_id', $request->attributes->get('fp_client_id'))
+            ->findOrFail($postId);
+
         $request->validate([
             'contact_id' => [
                 'integer',
                 'nullable',
-                Rule::exists('contacts', 'id')->where('client_id', $request->attributes->get('fp_client_id')),
+                new UsableContact((int) $request->attributes->get('fp_client_id'), $request->user()->id, $post->contact_id),
             ],
             'title' => ['required', 'string'],
             'content' => ['string', 'nullable'],
@@ -203,10 +209,6 @@ class PostController extends Controller
                 Rule::exists('tags', 'id')->where('client_id', $request->attributes->get('fp_client_id')),
             ],
         ]);
-        $post = Post::query()
-            ->where('client_id', $request->attributes->get('fp_client_id'))
-            ->findOrFail($postId);
-
         $post->update($request->only(['title', 'content', 'contact_id']));
 
         $post->tags()->sync($request->tags);

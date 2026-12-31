@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PublicName;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -29,6 +30,7 @@ class Testimonial extends Model
         return $this->belongsTo(Client::class);
     }
 
+    /** @return BelongsTo<Contact, $this> */
     public function contact(): BelongsTo
     {
         return $this->belongsTo(Contact::class);
@@ -83,13 +85,10 @@ class Testimonial extends Model
         return $this->generateInitialsImage();
     }
 
+    /** The name of the author for the public site. It never shows an email. */
     public function getDisplayUsernameAttribute(): string
     {
-        if ($this->contact) {
-            return $this->contact->name ?? $this->contact->email;
-        }
-
-        return $this->username;
+        return PublicName::from($this->contact?->name, $this->username);
     }
 
     public function approve(): void
@@ -104,8 +103,7 @@ class Testimonial extends Model
 
     private function generateInitialsImage(): string
     {
-        $name = $this->contact ? ($this->contact->name ?? $this->contact->email) : $this->username;
-        $avatar = (new InitialAvatar)->name($name)->generate()->stream('png');
+        $avatar = (new InitialAvatar)->name($this->display_username)->generate()->stream('png');
         Storage::disk('public')->put("avatars/testimonials/{$this->id}/avatar.png", $avatar);
 
         return Storage::disk('public')->url("/avatars/testimonials/{$this->id}/avatar.png");

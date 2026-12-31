@@ -14,7 +14,11 @@ use Spatie\Activitylog\Models\Activity;
 
 trait HandlesInitRequests
 {
-    protected function handleContact(Request $request, Client $client): Contact
+    /**
+     * Create or update the contact of the request. `$userId` is the user of the
+     * API token. The widget has no user.
+     */
+    protected function handleContact(Request $request, Client $client, ?int $userId = null): Contact
     {
         $contactData = $this->contactData($request);
 
@@ -31,7 +35,7 @@ trait HandlesInitRequests
                 'metadata' => json_encode(Arr::except($contactData, ['name', 'email', 'top_customer', 'mrr', 'ltv'])),
             ]);
         } else {
-            $contact->update([
+            $contact->update($contact->withoutForeignIdentity([
                 'name' => $contactData['name'] ?? $contact->name,
                 'mrr' => $contactData['mrr'] ?? $contact->mrr,
                 'ltv' => $contactData['ltv'] ?? $contact->ltv,
@@ -40,7 +44,7 @@ trait HandlesInitRequests
                     Arr::except($contactData, ['name', 'email', 'top_customer', 'mrr', 'ltv']),
                     $contact->pilgrimFields ?? []
                 )),
-            ]);
+            ], $userId));
         }
 
         $timestamp = $this->logLogin($contact);

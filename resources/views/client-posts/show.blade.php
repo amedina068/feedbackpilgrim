@@ -38,8 +38,8 @@
         @endif
         <div class="mt-6">
           <div class="flex items-center gap-x-3">
-            <img src="{{ $post->contact->avatar }}" alt="{{ $post->contact->name }}" class="h-10 w-10 rounded-full bg-fp-surface outline-solid outline-1 -outline-offset-1 outline-white/10">
-            <p class="text-sm text-fp-mid">By <span class="font-medium text-fp-hi">{{ $post->contact->name }}</span></p>
+            <img src="{{ $post->contact->avatar }}" alt="{{ $post->contact->public_name }}" class="h-10 w-10 rounded-full bg-fp-surface outline-solid outline-1 -outline-offset-1 outline-white/10">
+            <p class="text-sm text-fp-mid">By <span class="font-medium text-fp-hi">{{ $post->contact->public_name }}</span></p>
           </div>
         </div>
       </div>
@@ -49,7 +49,7 @@
           @foreach($post->votes as $vote)
           <li class="flex items-center gap-x-3 py-2.5">
             <img class="h-6 w-6 flex-none rounded-full bg-fp-surface outline-solid outline-1 -outline-offset-1 outline-white/10" src="{{ $vote->contact->avatar }}" alt="">
-            <p class="min-w-0 truncate text-sm font-medium text-fp-hi">{{ $vote->contact->name ?? 'N/A' }}</p>
+            <p class="min-w-0 truncate text-sm font-medium text-fp-hi">{{ $vote->contact->public_name }}</p>
           </li>
           @endforeach
           @if($post->votes_count > $post->votes->count())

@@ -159,5 +159,5 @@ Give the human these items:
 | The browser cannot open the domain | Run `getent hosts <domain>`. It must return the IP address of the server. If not, the DNS record is missing. |
 | No HTTPS certificate | Make sure that ports 80 and 443 are open in the firewall. Caddy needs both. |
 | The setup URL is lost | Run `docker exec feedbackpilgrim php artisan fp:setup-url --json`. |
-| A user cannot log in | Run `docker exec feedbackpilgrim php artisan fp:user:password <email> --generate --json`. |
+| A user cannot log in | CAUTION: The next command revokes all the API tokens of the user. Each integration of the user then needs a new token. Tell the human first. Then run `docker exec feedbackpilgrim php artisan fp:user:password <email> --generate --json`. Give `login_url` to the user. It logs the user in one time, for 60 minutes, also when the login has too many attempts. |
 | `instance_has_owner`, exit code `3` | Another email owns the instance. Run `fp:user:list --json` and ask the human. |

@@ -14,7 +14,8 @@ class CreateContact
 {
     /**
      * Upsert a contact by (client, email). Custom fields outside the known columns
-     * are stored as metadata. Returns the contact plus whether it was newly created.
+     * are stored as metadata. The admin contact of another user keeps its name, its
+     * email and its avatar. Returns the contact plus whether it was newly created.
      *
      * @param  array<string, mixed>  $input
      */
@@ -47,7 +48,7 @@ class CreateContact
                     $base['metadata'] = ContactPresenter::encodeMetadata($metadata, $contact);
                 }
 
-                $contact->update($base);
+                $contact->update($contact->withoutForeignIdentity($base, $context->userId));
                 $wasCreated = false;
             } else {
                 $contact = Contact::create(array_merge([

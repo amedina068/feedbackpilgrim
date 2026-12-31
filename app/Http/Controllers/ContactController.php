@@ -172,6 +172,8 @@ class ContactController extends Controller
 
         $contact = Contact::query()->where('client_id', $request->attributes->get('fp_client_id'))->findOrFail($contactId);
 
+        $contact->guardIdentity($request->only('name', 'email'), $request->user()->id);
+
         $contact->update(array_merge($request->only('email', 'name', 'notes', 'mrr', 'ltv'), [
             'metadata' => $request->filled('custom_fields')
                 ? json_encode(array_merge($request->custom_fields, $contact->pilgrimFields), true)

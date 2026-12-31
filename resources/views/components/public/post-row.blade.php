@@ -9,7 +9,7 @@
         <x-public.post-status :post="$post" />
       </{{ $heading }}>
       <p class="mt-1 font-mono text-xs text-fp-low">
-        <time datetime="{{ $post->created_at->toIso8601String() }}">{{ $post->created_at->diffForHumans() }}</time> by {{ $post->contact->name }}
+        <time datetime="{{ $post->created_at->toIso8601String() }}">{{ $post->created_at->diffForHumans() }}</time> by {{ $post->contact->public_name }}
       </p>
     </div>
   </div>

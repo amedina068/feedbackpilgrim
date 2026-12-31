@@ -32,6 +32,10 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
+        <p class="mt-4 text-sm text-fp-mid">
+            {{ __('The new password ends your other sessions and revokes all your API tokens. After the reset, create a new token for each integration that uses one.') }}
+        </p>
+
         <div class="flex items-center justify-end mt-4">
             <x-primary-button>
                 {{ __('Reset Password') }}

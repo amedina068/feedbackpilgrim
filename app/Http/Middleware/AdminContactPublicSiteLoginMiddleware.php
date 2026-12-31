@@ -29,6 +29,7 @@ class AdminContactPublicSiteLoginMiddleware
         $contact = Auth::user()->adminContactFor($client);
 
         Auth::guard('contact')->login($contact, true);
+        EndContactImpersonation::mark($request->session(), $contact);
 
         return $next($request);
     }

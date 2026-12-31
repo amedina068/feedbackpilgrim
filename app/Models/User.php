@@ -112,6 +112,18 @@ class User extends Authenticatable
     }
 
     /**
+     * True while the user exists, is active and is a member of the client.
+     */
+    public static function hasAccessToClient(int $userId, int $clientId): bool
+    {
+        return self::query()
+            ->whereKey($userId)
+            ->whereNull('deactivated_at')
+            ->whereHas('clients', fn ($query) => $query->whereKey($clientId))
+            ->exists();
+    }
+
+    /**
      * The admin contact is the identity of this user on the public site and
      * in the MCP tools of one client. Create it when it does not exist.
      */
@@ -128,5 +140,14 @@ class User extends Authenticatable
                 'metadata' => json_encode(['role' => 'admin']),
             ],
         );
+    }
+
+    /**
+     * True when the value is not the current email. The profile form then needs
+     * the current password. The rate limit of the form uses the same rule.
+     */
+    public function isNewEmail(mixed $email): bool
+    {
+        return $email !== $this->email;
     }
 }

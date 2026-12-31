@@ -24,6 +24,8 @@ class UpdateContact
 
         $data = Validator::make($input, ContactRules::update($context->clientId, $contact->id))->validate();
 
+        $contact->guardIdentity($data, $context->userId);
+
         return DB::transaction(function () use ($contact, $data, $input) {
             // mrr/ltv have no validation rule but are accepted columns; pull the
             // persisted values from raw input (validation already ran on it).

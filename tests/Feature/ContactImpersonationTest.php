@@ -27,7 +27,7 @@ class ContactImpersonationTest extends TestCase
         $user = $this->actingAdmin($client);
         $contact = Contact::factory()->create(['client_id' => $client->id]);
 
-        $response = $this->actingAs($user)->get("/contacts/{$contact->id}/impersonate");
+        $response = $this->actingAs($user)->post("/contacts/{$contact->id}/impersonate");
 
         $response->assertRedirect();
         $location = $response->headers->get('Location');
@@ -42,7 +42,7 @@ class ContactImpersonationTest extends TestCase
         $foreign = Contact::factory()->create(['client_id' => Client::factory()->create()->id]);
 
         $this->actingAs($user)
-            ->get("/contacts/{$foreign->id}/impersonate")
+            ->post("/contacts/{$foreign->id}/impersonate")
             ->assertNotFound();
     }
 
@@ -51,6 +51,39 @@ class ContactImpersonationTest extends TestCase
         $client = Client::factory()->create();
         $contact = Contact::factory()->create(['client_id' => $client->id]);
 
-        $this->get("/contacts/{$contact->id}/impersonate")->assertRedirect('/login');
+        $this->post("/contacts/{$contact->id}/impersonate")->assertRedirect('/login');
+    }
+
+    /**
+     * A GET has no CSRF token, and the browser sends the session cookie when a
+     * person opens a link from another site. So a GET must not give a sign-in
+     * link for a contact.
+     */
+    public function test_a_link_from_another_site_does_not_sign_a_user_in_as_a_contact(): void
+    {
+        $client = Client::factory()->create();
+        $user = $this->actingAdmin($client);
+        $contact = Contact::factory()->create(['client_id' => $client->id]);
+
+        $response = $this->actingAs($user)
+            ->withHeaders(['Referer' => 'https://other-site.example/', 'Sec-Fetch-Site' => 'cross-site'])
+            ->get("/contacts/{$contact->id}/impersonate");
+
+        $response->assertMethodNotAllowed();
+        $this->assertNull($response->headers->get('Location'));
+    }
+
+    public function test_the_contact_page_sends_a_post_in_a_new_tab(): void
+    {
+        $client = Client::factory()->create();
+        $user = $this->actingAdmin($client);
+        $contact = Contact::factory()->create(['client_id' => $client->id]);
+
+        $page = $this->actingAs($user)->get("/contacts/{$contact->id}")->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression(
+            '#<form method="POST" action="[^"]*/contacts/'.$contact->id.'/impersonate" target="_blank"[^>]*>\s*<input type="hidden" name="_token"#',
+            $page,
+        );
     }
 }

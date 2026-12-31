@@ -30,7 +30,8 @@ final class WidgetContactToken
     }
 
     /**
-     * The contact of a valid token for this client, or null.
+     * The contact of a valid token for this client, or null. The widget has no
+     * user, so an admin contact never signs a testimonial through it.
      */
     public static function resolve(mixed $token, Client $client): ?Contact
     {
@@ -52,6 +53,7 @@ final class WidgetContactToken
 
         return Contact::query()
             ->where('client_id', $client->id)
+            ->whereNull('user_id')
             ->find((int) ($payload['contact_id'] ?? 0));
     }
 }

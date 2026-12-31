@@ -13,7 +13,8 @@ use Illuminate\Contracts\Auth\Authenticatable;
  * The `web` guard (session and remember-me cookie) finds its user through this
  * provider. A deactivated user is not found, so the guard treats the request
  * as a guest. The `contact` guard uses it too: the admin contact of a
- * deactivated user acts as that user on the public site, so it is not found.
+ * deactivated, deleted or removed user acts as that user on the public site, so
+ * it is not found.
  *
  * `retrieveByCredentials()` keeps the deactivated user. The login form needs
  * it to tell the person why the login failed (`LoginRequest`).
@@ -36,7 +37,7 @@ class ActiveUserProvider extends EloquentUserProvider
             return null;
         }
 
-        if ($user instanceof Contact && $user->actsForDeactivatedUser()) {
+        if ($user instanceof Contact && $user->actsForUserWithoutAccess()) {
             return null;
         }
 

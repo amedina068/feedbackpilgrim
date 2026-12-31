@@ -63,7 +63,7 @@
           "Init"
         ],
         "summary": "Sign in a contact",
-        "description": "Creates or updates the contact with the email of the request and returns a sign-in link for the public site of the client. The link is valid for 24 hours. Send the link only to that contact. Without a contact email, the response body is an empty JSON array (`[]`).",
+        "description": "Creates or updates the contact with the email of the request and returns a sign-in link for the public site of the client. The link is valid for 24 hours. Send the link only to that contact. The link stops when the user of the API token loses the access to the project. If the email belongs to another user of the project, the operation returns the URL of the public board, with no sign-in, and keeps the name and the avatar of that user. Without a contact email, the response body is an empty JSON array (`[]`).",
         "operationId": "init",
         "security": [
           {
@@ -1283,7 +1283,7 @@
           "Contacts"
         ],
         "summary": "Create or update a contact",
-        "description": "Creates a contact and returns `201`. If the client already has a contact with this email, the operation updates that contact and returns `200`. The app stores each field that the schema does not name as custom metadata, and returns it as a field of the contact.",
+        "description": "Creates a contact and returns `201`. If the client already has a contact with this email, the operation updates that contact and returns `200`. The app stores each field that the schema does not name as custom metadata, and returns it as a field of the contact. If the contact is another user of the project, the name, the email and the avatar do not change.",
         "operationId": "createContact",
         "security": [
           {
@@ -1475,7 +1475,7 @@
           "Contacts"
         ],
         "summary": "Update a contact",
-        "description": "Changes the fields that the request sends. The email must be unique in the client. `tags` replaces all the tags of the contact. This operation does not change the custom fields. To change them, send `POST /api/public/v1/contacts` with the email of the contact. The API also accepts `PUT` for this operation.",
+        "description": "Changes the fields that the request sends. The email must be unique in the client. `tags` replaces all the tags of the contact. This operation does not change the custom fields. To change them, send `POST /api/public/v1/contacts` with the email of the contact. Only the user of an admin contact can change its name, email and avatar. For another user, the operation returns 422. The API also accepts `PUT` for this operation.",
         "operationId": "updateContact",
         "security": [
           {
@@ -3252,7 +3252,7 @@
           },
           "contact_id": {
             "type": "integer",
-            "description": "The ID of a contact of the client."
+            "description": "The ID of a customer of the client, or of the admin contact of the user of the token."
           }
         }
       },
@@ -3300,7 +3300,7 @@
               "auth_url": {
                 "type": "string",
                 "format": "uri",
-                "description": "The sign-in link of the contact. Valid for 24 hours."
+                "description": "The sign-in link of the contact. Valid for 24 hours. For another user of the project, it is the URL of the public board."
               }
             }
           },

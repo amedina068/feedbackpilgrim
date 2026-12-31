@@ -48,6 +48,7 @@ class ProfileTest extends TestCase
         $response = $this->actingAsAdmin($user)->patch('/profile', [
             'name' => 'Test User',
             'email' => 'test@example.com',
+            'current_password' => 'password',
         ]);
 
         $response
@@ -108,5 +109,39 @@ class ProfileTest extends TestCase
             ->assertRedirect('/profile');
 
         $this->assertNotNull($user->fresh());
+    }
+
+    public function test_the_owner_cannot_leave_the_other_users_without_an_owner(): void
+    {
+        $owner = User::factory()->create(['is_owner' => true]);
+        User::factory()->create();
+
+        $this->actingAsAdmin($owner)
+            ->from('/profile')
+            ->delete('/profile', ['password' => 'password'])
+            ->assertSessionHasErrorsIn('userDeletion', 'password')
+            ->assertRedirect('/profile');
+
+        $this->assertNotNull($owner->fresh());
+        $this->assertAuthenticatedAs($owner);
+    }
+
+    public function test_the_owner_can_delete_the_account_when_no_other_user_exists(): void
+    {
+        $owner = User::factory()->create(['is_owner' => true]);
+
+        $this->actingAsAdmin($owner)->delete('/profile', ['password' => 'password'])->assertRedirect('/');
+
+        $this->assertNull($owner->fresh());
+    }
+
+    public function test_one_of_two_owners_can_delete_the_account(): void
+    {
+        $owner = User::factory()->create(['is_owner' => true]);
+        User::factory()->create(['is_owner' => true]);
+
+        $this->actingAsAdmin($owner)->delete('/profile', ['password' => 'password'])->assertRedirect('/');
+
+        $this->assertNull($owner->fresh());
     }
 }

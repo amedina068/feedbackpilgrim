@@ -2,10 +2,10 @@
 
 <li>
   <article class="flex gap-x-3 py-5">
-    <img class="size-8 shrink-0 rounded-full bg-fp-surface outline-1 -outline-offset-1 outline-white/10" src="{{ $comment->contact->avatar }}" alt="{{ $comment->contact->name ?? 'N/A' }}">
+    <img class="size-8 shrink-0 rounded-full bg-fp-surface outline-1 -outline-offset-1 outline-white/10" src="{{ $comment->contact->avatar }}" alt="{{ $comment->contact->public_name }}">
     <div class="min-w-0 flex-1">
       <header class="flex flex-wrap items-baseline gap-x-2">
-        <p class="text-sm font-medium text-fp-hi">{{ $comment->contact->name ?? 'N/A' }}</p>
+        <p class="text-sm font-medium text-fp-hi">{{ $comment->contact->public_name }}</p>
         <p class="font-mono text-xs text-fp-low">
           <time datetime="{{ $comment->created_at->toIso8601String() }}">{{ $comment->created_at->diffForHumans() }}</time>
         </p>

@@ -8,20 +8,50 @@ This file lists the changes to the code for each release. The release notes for 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-31
+
+**This version has security corrections. Update as soon as possible.** Version 0.1.0 and earlier have the faults.
+
+Before you update, make a backup. The update changes the database, and only the backup can undo these changes.
+
+After you update:
+
+1. End the old sessions with the command for your install. All users and customers must sign in again.
+   - Docker: `docker exec feedbackpilgrim php artisan tinker --execute="DB::table('sessions')->delete();"`
+   - Docker Compose: `docker compose exec web php artisan tinker --execute="DB::table('sessions')->delete();"`
+   - No Docker: `php artisan tinker --execute="DB::table('sessions')->delete();"`
+
+   These commands are for `SESSION_DRIVER=database`, the value of the Docker image. If you use another driver, set a new name in `SESSION_COOKIE` and restart the app.
+2. If you removed a user in the past, make a new identity secret for each project of that user. Then put the new secret in your app.
+3. Look at the API tokens, the webhooks and the Slack connection of each project. Delete the ones that you do not know.
+4. If you use an NGINX file from `deploy/nginx`, copy the new version.
+
+The status menu of a post works again. A status change sends an email to the author and to the voters of the post.
+
+### Security
+
+- Users: a user of a project can act only as themselves or as a customer on the public site, not as another user. For your customers, `init` does not change.
+- Users: the sign-in links and the sessions of a user end when the owner deactivates, deletes or removes this user.
+- **View site as contact** is now a form with a CSRF token.
+- Public site: a page, or an email about a comment, never shows the email of a contact as a name. A contact with no name shows as "Anonymous". The search of the public testimonials page does not read the username. A migration removes the emails from the usernames of the testimonials that have a contact.
+- Login: each account has a limit of 20 failed tries per hour, from all addresses together. A known device has its own count, so another person cannot lock the owner out. The login accepts the email only as it is stored, in any letter case.
+- Password: a new password ends the other sessions of the user. A password reset, and `fp:user:password`, also revoke all the API tokens of the user. After a reset, create a new token for each integration. A password change on the **Profile** page keeps the tokens.
+- `fp:user:password` also shows a one-time login link.
+- Email: a new email address on the **Profile** page needs the current password. The old address gets an email about the change.
+- Logs and sessions: the access log of NGINX hides the query of each URL and the tokens in the links. The session does not keep the token of a form that has an error.
+- The Composer and npm packages with published security advisories are updated. If you run Feedback Pilgrim from the source, run `composer install` after the update.
+
 ### Added
 
 - The installer offers to install Docker when Docker is missing on Linux. `--install-docker` installs it with no question. When your user cannot use the Docker socket, the installer uses `sudo` for the docker commands.
 - Extension points for a hosted edition or a plugin: `App\Contracts\Entitlements` can limit dashboard access and new projects, and `DashboardNavigation` and `DashboardBanners` add dashboard links, with an optional icon, and notices. With no extension, nothing changes.
 - A daily task that deletes the failed queue jobs that are older than 30 days. It runs at 07:00 UTC. The first run deletes all the old failed jobs, so retry the jobs that you need before you update.
 
-### Security
-
-- The Composer packages with published security advisories are updated. The list includes `laravel/framework`, `symfony/*`, `guzzlehttp/guzzle`, `spatie/laravel-medialibrary` and `egulias/email-validator`. If you run Feedback Pilgrim from the source, run `composer install` after the update.
-
 ### Fixed
 
 - In each list of the public API, `next_page_url` and the other page links keep `per_page`, the filters and the order. Before, the links had only the page number, so an export that followed them lost records. When more records have the same sort value, each record is on one page only.
 - `fp:status` shows the version of the Docker image, for example `0.2.0`. Before, it showed `1.0.0+no-version-set`. An image that you build from a clone shows `dev`.
+- The only owner of an instance cannot delete the account while other users exist. Before, the instance stayed without an owner, and nobody could open the admin area.
 - The installer shows the error of Docker when the image download fails. When your user could not use the Docker socket, the installer said that the daemon did not answer.
 - The kanban board at `/board` shows its columns and posts. Before, the page was empty below **Manage statuses**.
 - When you move a post on the kanban board, the board keeps only its own posts. Before, the server also sent the posts of the other boards.
@@ -156,5 +186,6 @@ The first public release.
 - The post notes and contact notes pages change the post or the contact of the URL. Before, the post notes page changed the first post of the project, and the contact notes page returned 404.
 - The posts and contacts pages of the dashboard accept only their listed sorts. An unknown `sort_by` value shows the default order. Before, it returned 500.
 
-[Unreleased]: https://github.com/amedina068/feedbackpilgrim/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/amedina068/feedbackpilgrim/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/amedina068/feedbackpilgrim/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/amedina068/feedbackpilgrim/releases/tag/v0.1.0

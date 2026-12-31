@@ -80,6 +80,16 @@ USER root
 COPY --from=caddy /usr/bin/caddy /usr/local/bin/caddy
 RUN setcap cap_net_bind_service=+ep /usr/local/bin/caddy
 
+# Write the hidden URLs of access-log.conf to the access log. The build stops if
+# the log format of the base image changes.
+COPY deploy/docker/access-log.conf /etc/nginx/conf.d/access-log.conf
+RUN sed -i \
+        -e 's|"$request" |"$request_method $logged_uri $server_protocol" |' \
+        -e 's|"$http_referer"|"$logged_referer"|' \
+        /etc/nginx/nginx.conf.template \
+    && grep -q '"$request_method $logged_uri $server_protocol"' /etc/nginx/nginx.conf.template \
+    && grep -q '"$logged_referer"' /etc/nginx/nginx.conf.template
+
 # 20-feedbackpilgrim-data.sh prepares /data before the Laravel automations.
 COPY --chmod=755 deploy/docker/entrypoint.d/ /etc/entrypoint.d/
 

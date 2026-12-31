@@ -85,7 +85,7 @@ class InitControllerTest extends TestCase
         ]);
 
         $contact = Contact::where('email', 'test@example.com')->first();
-        $expectedAuthUrl = $contact->generateAuthUrl();
+        $expectedAuthUrl = $contact->generateAuthUrl(madeBy: $this->user);
 
         $response->assertJson([
             'auth_url' => $expectedAuthUrl,
@@ -137,7 +137,7 @@ class InitControllerTest extends TestCase
         ]);
 
         $contact = Contact::find($existingContact->id);
-        $expectedAuthUrl = $contact->generateAuthUrl();
+        $expectedAuthUrl = $contact->generateAuthUrl(madeBy: $this->user);
 
         $response->assertJson([
             'auth_url' => $expectedAuthUrl,

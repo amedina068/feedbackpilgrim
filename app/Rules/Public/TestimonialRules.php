@@ -3,7 +3,7 @@
 namespace App\Rules\Public;
 
 use App\Models\Testimonial;
-use Illuminate\Validation\Rule;
+use App\Rules\UsableContact;
 
 /**
  * Single source of validation rules for the Testimonial resource, shared by the
@@ -14,7 +14,7 @@ class TestimonialRules
     /**
      * @return array<string, mixed>
      */
-    public static function store(int $clientId): array
+    public static function store(int $clientId, ?int $userId = null): array
     {
         return [
             'description' => 'required|string',
@@ -22,7 +22,8 @@ class TestimonialRules
             'username' => 'required|string|max:255',
             'contact_id' => [
                 'sometimes',
-                Rule::exists('contacts', 'id')->where('client_id', $clientId),
+                'integer',
+                new UsableContact($clientId, $userId),
             ],
         ];
     }

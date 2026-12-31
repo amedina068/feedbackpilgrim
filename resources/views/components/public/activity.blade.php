@@ -5,7 +5,7 @@
     <ul role="list" aria-label="Commenters" class="flex items-center">
       @foreach ($comments->take(6) as $comment)
         <li class="not-first:-ml-1.5">
-          <img class="size-6 shrink-0 rounded-full bg-fp-surface ring-2 ring-fp-base" src="{{ $comment->contact->avatar }}" alt="{{ $comment->contact->name }}">
+          <img class="size-6 shrink-0 rounded-full bg-fp-surface ring-2 ring-fp-base" src="{{ $comment->contact->avatar }}" alt="{{ $comment->contact->public_name }}">
         </li>
       @endforeach
     </ul>

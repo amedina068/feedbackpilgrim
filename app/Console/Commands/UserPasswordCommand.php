@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Console\Concerns\AgentExit;
 use App\Console\Concerns\InteractsWithAgents;
 use App\Models\User;
+use App\Support\LoginLink;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -18,8 +19,9 @@ use function Laravel\Prompts\password;
  * Sets a new password for a user without email, for an instance with no SMTP.
  *
  * The password obeys the same rules as the registration and reset forms. The
- * command then ends the other logins of the user. Feedback Pilgrim has no
- * two-factor authentication, so the command has nothing else to reset.
+ * PasswordReset event revokes the API tokens. The command then ends the other
+ * logins of the user. Feedback Pilgrim has no two-factor authentication, so the
+ * command has nothing else to reset.
  */
 class UserPasswordCommand extends Command
 {
@@ -37,7 +39,7 @@ class UserPasswordCommand extends Command
     /**
      * @var string
      */
-    protected $description = 'Set a new password for a user, without email';
+    protected $description = 'Set a new password for a user, without email. It also revokes the API tokens';
 
     public function handle(): int
     {
@@ -78,9 +80,15 @@ class UserPasswordCommand extends Command
 
         event(new PasswordReset($user));
 
+        // The login limit of the account can stop the password of the owner during
+        // an attack. This link does not use that limit.
+        $expiresAt = now()->addMinutes(LoginLink::INSTALL_MINUTES);
+        $loginUrl = $user->isDeactivated() ? null : LoginLink::make($user, $expiresAt);
+
         $sessions = [
             'Rotated the remember token. All "Remember me" logins ended.',
             $this->endWebSessions($user),
+            'Revoked all the API tokens of this user. Create a new token for each integration.',
         ];
 
         if (! $this->wantsJson()) {
@@ -92,12 +100,19 @@ class UserPasswordCommand extends Command
             }
 
             $this->components->bulletList($sessions);
+
+            if ($loginUrl !== null) {
+                $this->line('  The user can log in one time with this link. It expires in '.LoginLink::INSTALL_MINUTES.' minutes:');
+                $this->line("  {$loginUrl}");
+            }
         }
 
         return $this->respond(AgentExit::SUCCESS, [
             'email' => $user->email,
             'password' => $this->option('generate') ? $password : null,
             'sessions' => $sessions,
+            'login_url' => $loginUrl,
+            'login_url_expires_at' => $loginUrl === null ? null : $expiresAt->toIso8601String(),
         ]);
     }
 
@@ -132,7 +147,8 @@ class UserPasswordCommand extends Command
     /**
      * The database driver stores the user id of each session, so the command
      * removes those rows. Other drivers cannot find the sessions of one user.
-     * With them, a session stays open until it expires or the user logs out.
+     * For them, the AuthenticateSession middleware ends each session at its
+     * next request, because the password hash changed.
      */
     private function endWebSessions(User $user): string
     {
@@ -140,7 +156,7 @@ class UserPasswordCommand extends Command
 
         if ($driver !== 'database') {
             return "The \"{$driver}\" session driver cannot find the sessions of one user. "
-                .'An open web session stays open until it expires or the user logs out.';
+                .'Each open web session ends at its next request, because the password changed.';
         }
 
         $ended = DB::connection(config('session.connection'))

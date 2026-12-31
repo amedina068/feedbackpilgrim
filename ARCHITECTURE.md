@@ -190,9 +190,22 @@ returns `docs/api/postman_collection.json`. The API Tokens settings page links t
   guard. It signs in the admin Contact of that Client (`User::adminContactFor()`), never an
   admin Contact of another Client of the same user.
 - **Contact impersonation.** From a contact's admin page, an admin can "View site as contact":
-  `ContactImpersonationController` (`contacts/{id}/impersonate`, client-scoped `findOrFail`)
-  redirects to that contact's `generateAuthUrl()`, logging the admin into the public site as
-  the contact. Reuses the same signed-UUID mechanism as the Public Site preview link.
+  `ContactImpersonationController` (`POST contacts/{id}/impersonate`, client-scoped `findOrFail`)
+  redirects to that contact's `generateImpersonationUrl()`, logging the admin into the public
+  site as the contact. Reuses the same signed-UUID mechanism as the Public Site preview link.
+- **An admin Contact is the identity of one User.** No other User acts as it, the owner
+  included (`Contact::isIdentityOfAnotherUser()`). The impersonation route returns 403. `init`
+  returns the public board and not a sign-in link. `UsableContact` refuses the contact as the
+  author of a post, a vote or a testimonial. `Contact::guardIdentity()` refuses a new name,
+  email or avatar, because sign-in links go to that email. An upsert drops these fields and
+  gives no error, so a host app can send all its users.
+- **Who made a sign-in link.** The signed `by` parameter holds the id of the User. The link
+  stops when that User is deactivated, deleted or removed from the project
+  (`User::hasAccessToClient()`). An impersonation link also has `impersonated`: the session gets
+  no remember-me cookie, and `EndContactImpersonation` ends it when the User loses the access.
+  Each login of the `contact` guard calls `EndContactImpersonation::mark()`. The session of an
+  admin Contact ends when it does not have the mark of its own User.
+  A link in an email to a customer has no `by`.
 
 ### Deactivated users
 
@@ -203,14 +216,16 @@ rows. Each way in refuses the user:
   deactivated user gets `User::DEACTIVATED_MESSAGE`. A wrong password gets the usual message.
 - **Sessions and remember-me cookies** — both guards use the `active-eloquent` provider
   (`App\Auth\ActiveUserProvider`, `config/auth.php`). `retrieveById()` and `retrieveByToken()`
-  return null for a deactivated User, and for the admin Contact of a deactivated User.
+  return null for a deactivated User, and for the admin Contact of a User who is deactivated,
+  deleted or removed from the project.
   `LogoutDeactivatedUser` (appended to the `web` group, placed before `auth` in the middleware
   priority) ends the session and shows the message on the login form, or answers 401 in JSON.
 - **Sanctum tokens (REST API and MCP)** — `Sanctum::authenticateAccessTokensUsing()` in
   `AuthServiceProvider` refuses the tokens of a deactivated User. The tokens stay in the table
   and work again after reactivation.
 - **Contact sign-in link** — `ContactSessionController` returns 404 for the admin Contact of a
-  deactivated User (`Contact::actsForDeactivatedUser()`).
+  deactivated User (`Contact::actsForUserWithoutAccess()`). It also refuses each link that the
+  User made.
 - **Public surfaces of a client** — when every User of a Client is deactivated, the public site,
   the iframes, the `/api/v1` widget endpoints and widget `init` stop. A Client with one active
   User, or with no User, keeps them.

@@ -598,3 +598,5 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (48,'2026_11_18_000
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (49,'2026_11_18_000100_make_published_at_the_release_note_switch',1);
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (50,'2026_11_25_000100_create_database_driver_tables',1);
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (51,'2026_11_25_000200_make_emails_case_insensitive_on_sqlite',1);
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (52,'2026_12_31_000100_reset_remember_tokens_of_team_contacts',1);
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (53,'2026_12_31_000200_remove_emails_from_testimonial_usernames',1);

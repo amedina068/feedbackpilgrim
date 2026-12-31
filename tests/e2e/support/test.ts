@@ -62,7 +62,7 @@ export async function logInAsOwner(page: Page): Promise<void> {
 
 /**
  * Opens the public site as the seeded contact Ada Lovelace. The dashboard
- * link "View site as contact" opens a signed sign-in link in a new tab.
+ * button "View site as contact" opens a signed sign-in link in a new tab.
  */
 export async function openPublicSiteAsAda(page: Page): Promise<Page> {
     await logInAsOwner(page);
@@ -71,7 +71,7 @@ export async function openPublicSiteAsAda(page: Page): Promise<Page> {
     await page.getByRole('link', { name: 'Ada Lovelace' }).click();
 
     const popupPromise = page.waitForEvent('popup');
-    await page.getByRole('link', { name: 'View site as contact' }).click();
+    await page.getByRole('button', { name: 'View site as contact' }).click();
     const site = await popupPromise;
 
     await expect(site).toHaveURL(/^http:\/\/demo\.localhost:\d+\/posts$/);
