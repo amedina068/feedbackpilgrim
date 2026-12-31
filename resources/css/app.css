@@ -30,10 +30,10 @@
   --color-fp-accent: #4f8cff;
   --color-fp-accent-hover: #6ba0ff;
   /* The backgrounds of buttons with white text. White on fp-accent is only 3.2:1, and on fp-danger 3.7:1. */
-  --color-fp-accent-strong: #2b6be6;
-  --color-fp-accent-strong-hover: #2560d3;
-  --color-fp-danger-strong: #c93c32;
-  --color-fp-danger-strong-hover: #b8332a;
+  --color-fp-accent-strong: #1f6cff;
+  --color-fp-accent-strong-hover: #0a5cf5;
+  --color-fp-danger-strong: #e03225;
+  --color-fp-danger-strong-hover: #c92b1f;
   --color-fp-success: #3fb68b;
   --color-fp-warning: #e0a23c;
   --color-fp-danger: #e5564b;

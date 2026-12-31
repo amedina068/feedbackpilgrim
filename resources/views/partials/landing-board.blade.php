@@ -49,7 +49,7 @@
       </div>
     </li>
 
-    {{-- Loudest free user, most votes, zero revenue — sorted down --}}
+    {{-- Loudest free user, most votes, zero revenue — sorted down. The text is one step dimmer than in the other rows. --}}
     <li class="flex items-start gap-4 px-4 py-4">
       <button type="button" class="relative flex w-12 shrink-0 flex-col items-center gap-1 rounded-md border border-fp-line py-2 text-fp-low hover:border-fp-line-strong focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">
         <svg class="h-3.5 w-3.5" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M6 1 1 7h10L6 1Z" fill="currentColor"/></svg>
@@ -57,8 +57,8 @@
         <span class="absolute left-1/2 top-1/2 size-12 -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></span>
       </button>
       <div class="min-w-0 flex-1">
-        <p class="truncate text-sm font-medium text-fp-hi">Add a Slack integration</p>
-        <p class="mt-1 line-clamp-1 text-sm text-fp-mid">Would be cool to get pings in Slack instead of email.</p>
+        <p class="truncate text-sm font-medium text-fp-mid">Add a Slack integration</p>
+        <p class="mt-1 line-clamp-1 text-sm text-fp-low">Would be cool to get pings in Slack instead of email.</p>
         <div class="mt-2 flex flex-wrap items-center gap-2">
           <span class="rounded-sm bg-white/5 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-fp-low">Open</span>
           <span class="font-mono text-xs text-fp-low">freebie_dev</span>
