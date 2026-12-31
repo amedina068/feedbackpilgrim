@@ -92,6 +92,8 @@ The seeders create the owner `test@example.com` with the password `password`, an
 | `npm run build` | Build the dashboard assets (`public/build`) and the widget (`public/pilgrim.js`) |
 | `php artisan migrate` | Run the migrations |
 | `php artisan db:seed` | Add example data |
+| `bash tests/docker/image-test.sh feedbackpilgrim:test 1.2.3` | Start an image that you built with `--build-arg APP_VERSION=1.2.3`, and make sure that the app works. It needs Docker and `jq`. |
+| `bash tests/docker/upgrade-test.sh feedbackpilgrim:test 1.2.3` | Upgrade an install from the last release to your image, and make sure that the data works. |
 | `shellcheck install.sh` | Check the installer script. Then run `bash install.sh --dry-run` to see each docker command. |
 | `bash tests/install/installer-test.sh` | Run the installer tests. They use stub commands, so they need no Docker. |
 | `composer api-docs` | Make `public/docs/openapi.json` and the Postman files again from `docs/api/openapi.yaml` |
