@@ -65,10 +65,11 @@ class PostStageTransition
      */
     private static function placeInColumn(Post $post, Stage $stage, int $position): void
     {
-        // This write changes no value. It locks the stages of the project, so a
-        // second move waits and reads the order that the first one saved. A
-        // write is necessary because SQLite ignores lockForUpdate(), and with
-        // PHP 8.3 it refuses a transaction that reads before another one writes.
+        // This write changes no value. It locks the stages, so a second move
+        // waits and reads the order that the first one saved. MySQL locks the
+        // stages of all the projects, because client_id has no index. A write is
+        // necessary because SQLite ignores lockForUpdate(), and with PHP 8.3 it
+        // refuses a transaction that reads before another one writes.
         Stage::query()
             ->where('client_id', $post->client_id)
             ->toBase()
