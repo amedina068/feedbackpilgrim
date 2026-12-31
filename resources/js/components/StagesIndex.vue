@@ -31,7 +31,7 @@
                     :list="stage.posts"
                     group="post"
                     tag="ul"
-                    class="flex min-h-32 flex-1 flex-col gap-2 px-3 pb-3"
+                    class="flex min-h-32 flex-1 flex-col gap-2 px-3 pb-3 wrap-anywhere"
                     :class="[
                         !stage.posts.length
                             ? 'rounded-lg border border-dashed border-white/10'
@@ -58,7 +58,7 @@
                             <div
                                 class="mt-3 flex items-center justify-between text-xs text-fp-low"
                             >
-                                <span>{{ post.created_at }}</span>
+                                <time :datetime="post.created_at">{{ formatDate(post.created_at) }}</time>
                                 <span
                                     class="inline-flex items-center gap-1 font-medium text-fp-low"
                                 >
@@ -103,6 +103,9 @@ const drag = ref(false);
 const loading = ref(false);
 const moveError = ref(null);
 let stagesBeforeDrag = null;
+
+const formatDate = (date) =>
+    new Date(date).toLocaleDateString("en", { dateStyle: "medium" });
 
 const rememberStages = () => {
     stagesBeforeDrag = snapshotStages(stagesList.value);
