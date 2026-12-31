@@ -42,6 +42,7 @@ const app = createApp({
         ContactFormCustomFields,
         ContactFormDynamicRow,
         MenuItem,
+        StagesIndex,
         ReleaseNotesModal,
         TestimonialsModal,
         DashboardChart,
