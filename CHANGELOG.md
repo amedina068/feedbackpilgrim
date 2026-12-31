@@ -28,6 +28,8 @@ This file lists the changes to the code for each release. The release notes for 
 - On a phone, the tags of the post form no longer cover each other. Before, a tap on the end of a tag name could check the next tag.
 - On a phone, a long word or a long URL wraps in the post list and on the post page, in the dashboard and on the public site. Before, the page became wider than the screen.
 - A new post without a board goes to the first public board. Before, a contact post from the public site or the widget went to a private board when that board came first. If no board is public, the post goes to the first board, and the contact goes back to the post list.
+- The menu on the page of a post changes the status and archives the post, with a mouse and with the keyboard. Before, the menu closed and nothing happened.
+- **Show completed** in the menu of the public posts page works, and it changes to **Hide completed**. Before, the menu closed and the list did not change.
 - The status badge on the public posts list, the home page and the post page shows the name of the stage of the post. Before, a post in the "Planned" stage showed "In Progress", and a post in the "Complete" stage showed "Shipped". A post in an open or a closed stage shows no badge, as before.
 - The form fields of the dashboard have a dark background. Before, some fields showed light text on a white background, for example the filters, the board names and the notes.
 - The content of posts, release notes and notes in the dashboard has light text. Before, the text was dark gray on a dark background.

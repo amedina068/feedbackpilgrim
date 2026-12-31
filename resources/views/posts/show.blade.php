@@ -182,35 +182,41 @@
                 <template v-slot:default>
                   @foreach($stages as $stage)
                     @if($stage->id !== $post->stage_id)
-                    <menu-item v-slot="{ active }" as="form" action="/posts/{{ $post->id }}/status" method="POST">
+                    <form action="/posts/{{ $post->id }}/status" method="POST">
                       @csrf
                       @method('PATCH')
                       <input type="hidden" name="stage_id" value="{{ $stage->id }}">
-                      <button
-                        :class="[active ? 'bg-white/5 text-fp-hi' : 'text-fp-mid', 'flex items-center w-full px-4 py-2 text-sm']"
-                      >
-                        <span class="mr-2 inline-block h-2 w-2 rounded-full" style="background-color: {{ $stage->color }}"></span>
-                        {{ $stage->name }}
-                      </button>
-                    </menu-item>
+                      <menu-item v-slot="{ active }">
+                        <button type="submit"
+                          :class="[active ? 'bg-white/5 text-fp-hi' : 'text-fp-mid', 'flex items-center w-full px-4 py-2 text-sm']"
+                        >
+                          <span class="mr-2 inline-block h-2 w-2 rounded-full" style="background-color: {{ $stage->color }}"></span>
+                          {{ $stage->name }}
+                        </button>
+                      </menu-item>
+                    </form>
                     @endif
                   @endforeach
                   @if($post->archived_at)
-                  <menu-item v-slot="{ active }" id="unarchive-form" as="form" action="/posts/{{ $post->id }}/archive" method="POST">
+                  <form id="unarchive-form" action="/posts/{{ $post->id }}/archive" method="POST">
                     @csrf
                     @method('DELETE')
-                    <button
-                      :class="[active ? 'bg-white/5 text-fp-hi' : 'text-fp-mid', 'flex items-center w-full px-4 py-2 text-sm']"
-                    >Unarchive</button>
-                  </menu-item>
+                    <menu-item v-slot="{ active }">
+                      <button type="submit"
+                        :class="[active ? 'bg-white/5 text-fp-hi' : 'text-fp-mid', 'flex items-center w-full px-4 py-2 text-sm']"
+                      >Unarchive</button>
+                    </menu-item>
+                  </form>
                   @endif
                   @if(! $post->archived_at)
-                  <menu-item v-slot="{ active }" id="archive-form" as="form" action="/posts/{{ $post->id }}/archive" method="POST">
+                  <form id="archive-form" action="/posts/{{ $post->id }}/archive" method="POST">
                     @csrf
-                    <button
-                      :class="[active ? 'bg-white/5 text-fp-hi' : 'text-fp-mid', 'flex items-center w-full px-4 py-2 text-sm']"
-                    >Archive</button>
-                  </menu-item>
+                    <menu-item v-slot="{ active }">
+                      <button type="submit"
+                        :class="[active ? 'bg-white/5 text-fp-hi' : 'text-fp-mid', 'flex items-center w-full px-4 py-2 text-sm']"
+                      >Archive</button>
+                    </menu-item>
+                  </form>
                   @endif
                 </template>
                 </base-dropdown>
