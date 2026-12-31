@@ -11,6 +11,7 @@
                 <div>
                     <h1 class="text-3xl font-semibold tracking-tight text-fp-hi">{{ $activeBoard->name }}</h1>
                     <p class="mt-1 text-sm text-fp-mid">Drag posts between statuses to update their stage.</p>
+                    <p class="mt-1 text-sm text-fp-mid">When a post moves to another status, its author and the contacts who voted for it get an email.</p>
                 </div>
                 <a href="{{ route('boards.index') }}" class="text-sm font-medium text-fp-accent hover:text-fp-accent">Manage boards</a>
             </div>

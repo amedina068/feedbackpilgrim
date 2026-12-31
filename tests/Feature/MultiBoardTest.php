@@ -166,8 +166,8 @@ class MultiBoardTest extends TestCase
         $bugs = Board::factory()->create(['client_id' => $client->id, 'name' => 'Bug Reports']);
         $contact = Contact::factory()->create(['client_id' => $client->id]);
 
-        $onBugs = Post::factory()->create(['client_id' => $client->id, 'board_id' => $bugs->id, 'contact_id' => $contact->id, 'title' => 'Bug board post']);
-        $onDefault = Post::factory()->create(['client_id' => $client->id, 'board_id' => $default->id, 'contact_id' => $contact->id, 'title' => 'Default board post']);
+        $onBugs = Post::factory()->create(['client_id' => $client->id, 'board_id' => $bugs->id, 'contact_id' => $contact->id, 'title' => 'Bug board post', 'archived_at' => null]);
+        $onDefault = Post::factory()->create(['client_id' => $client->id, 'board_id' => $default->id, 'contact_id' => $contact->id, 'title' => 'Default board post', 'archived_at' => null]);
 
         $user = $this->actingAdmin($client);
 

@@ -9,6 +9,7 @@ use App\Models\Webhook;
 use App\Notifications\PostCompletedNotification;
 use App\Notifications\PostStatusChangedNotification;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\DB;
 
 class PostStageTransition
 {
@@ -25,11 +26,11 @@ class PostStageTransition
 
         $post->stage_id = $stage->id;
 
-        if ($position !== null) {
-            $post->stage_position = $position;
+        if ($position === null) {
+            $post->save();
+        } else {
+            DB::transaction(fn () => self::placeInColumn($post, $stage, $position));
         }
-
-        $post->save();
 
         if ((int) $previousStageId === (int) $stage->id) {
             return;
@@ -56,6 +57,40 @@ class PostStageTransition
             $post,
             fn ($isOwner) => new PostStatusChangedNotification($post, $stage, isOwner: $isOwner),
         );
+    }
+
+    /**
+     * Save the post at a position of its kanban column, and give each post of
+     * the column its number.
+     */
+    private static function placeInColumn(Post $post, Stage $stage, int $position): void
+    {
+        // This write changes no value. It locks the stages of the project, so a
+        // second move waits and reads the order that the first one saved. A
+        // write is necessary because SQLite ignores lockForUpdate(), and with
+        // PHP 8.3 it refuses a transaction that reads before another one writes.
+        Stage::query()
+            ->where('client_id', $post->client_id)
+            ->toBase()
+            ->update(['client_id' => $post->client_id]);
+
+        $post->save();
+
+        $ids = Post::query()->where('stage_id', $stage->id)->onKanban($post->board_id)->whereKeyNot($post->id)->pluck('id')->all();
+        array_splice($ids, $position, 0, [$post->id]);
+
+        foreach (array_chunk($ids, 500, true) as $chunk) {
+            $cases = collect($chunk)->map(fn (int $id, int $index) => "WHEN {$id} THEN {$index}")->implode(' ');
+
+            // The base query does not change updated_at.
+            Post::query()
+                ->whereKey($chunk)
+                ->toBase()
+                ->update(['stage_position' => DB::raw("CASE id {$cases} END")]);
+        }
+
+        $post->stage_position = array_search($post->id, $ids, true);
+        $post->syncOriginalAttribute('stage_position');
     }
 
     /**

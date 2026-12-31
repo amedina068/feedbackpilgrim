@@ -24,6 +24,9 @@ This file lists the changes to the code for each release. The release notes for 
 - The installer shows the error of Docker when the image download fails. When your user could not use the Docker socket, the installer said that the daemon did not answer.
 - The kanban board at `/board` shows its columns and posts. Before, the page was empty below **Manage statuses**.
 - When you move a post on the kanban board, the board keeps only its own posts. Before, the server also sent the posts of the other boards.
+- The kanban board saves the order of the posts in a column. Before, a post that you dropped between other posts went to the end of the column.
+- The kanban board hides archived posts, as the post list does.
+- The kanban board says who gets an email when a post moves to another status. The emails do not change.
 - A **Log out** button in the dashboard sidebar and in the mobile menu. Before, the dashboard had no way to end the session.
 - On a phone, the tags of the post form no longer cover each other. Before, a tap on the end of a tag name could check the next tag.
 - On a phone, a long word or a long URL wraps in the post list and on the post page, in the dashboard and on the public site. Before, the page became wider than the screen.

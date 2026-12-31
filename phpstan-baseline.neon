@@ -1885,12 +1885,6 @@ parameters:
 			path: app/Models/Stage.php
 
 		-
-			message: '#^Method App\\Models\\Stage\:\:posts\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/Stage.php
-
-		-
 			message: '#^Method App\\Models\\Stage\:\:scopeOfType\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
 			identifier: missingType.generics
 			count: 1
@@ -2417,12 +2411,6 @@ parameters:
 			identifier: staticClassAccess.privateMethod
 			count: 2
 			path: app/Support/PostStageTransition.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:public\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Support/RoadmapData.php
 
 		-
 			message: '#^Method App\\View\\Components\\Base\\Input\:\:__construct\(\) has parameter \$placeholder with no type specified\.$#'

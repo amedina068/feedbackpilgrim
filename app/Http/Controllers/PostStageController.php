@@ -39,9 +39,8 @@ class PostStageController extends Controller
             ->where('client_id', $request->attributes->get('fp_client_id'))
             ->orderBy('position')
             ->with(['posts' => fn ($query) => $query
-                ->where('board_id', $post->board_id)
-                ->withCount('votes')
-                ->orderBy('stage_position')])
+                ->onKanban($post->board_id)
+                ->withCount('votes')])
             ->get();
 
         return response()->json(['data' => $stages]);
