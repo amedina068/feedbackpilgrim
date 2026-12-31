@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between gap-4 pb-4">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4">
         <h1 class="px-4 sm:px-0 text-3xl font-semibold tracking-tight text-fp-hi">{{ $contact->name ?? 'N/A' }}</h1>
         <a href="{{ route('contacts.impersonate', $contact->id) }}" target="_blank" rel="noopener"
            class="inline-flex shrink-0 items-center gap-x-1.5 rounded-md bg-fp-surface px-2.5 py-1.5 text-sm font-semibold text-fp-hi ring-1 ring-inset ring-white/10 hover:bg-fp-surface">
