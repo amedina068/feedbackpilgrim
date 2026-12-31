@@ -13,7 +13,8 @@ class TestimonialController extends PublicApiController
 {
     public function index(Request $request): JsonResponse
     {
-        $testimonials = (new ListTestimonials)($this->clientContext($request), $request->all());
+        $testimonials = (new ListTestimonials)($this->clientContext($request), $request->all())
+            ->withQueryString();
 
         return response()->json($testimonials);
     }

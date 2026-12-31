@@ -13,7 +13,8 @@ class TagController extends PublicApiController
 {
     public function index(Request $request): JsonResponse
     {
-        $tags = (new ListTags)($this->clientContext($request), $request->all());
+        $tags = (new ListTags)($this->clientContext($request), $request->all())
+            ->withQueryString();
 
         return response()->json($tags);
     }

@@ -14,7 +14,8 @@ class ContactController extends PublicApiController
 {
     public function index(Request $request): JsonResponse
     {
-        $contacts = (new ListContacts)($this->clientContext($request), $request->all());
+        $contacts = (new ListContacts)($this->clientContext($request), $request->all())
+            ->withQueryString();
 
         return response()->json($contacts);
     }

@@ -13,7 +13,8 @@ class PostController extends PublicApiController
 {
     public function index(Request $request): JsonResponse
     {
-        $posts = (new ListPosts)($this->clientContext($request), $request->all());
+        $posts = (new ListPosts)($this->clientContext($request), $request->all())
+            ->withQueryString();
 
         return response()->json($posts);
     }
