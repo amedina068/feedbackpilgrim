@@ -92,6 +92,8 @@ The seeders create the owner `test@example.com` with the password `password`, an
 | `npm run build` | Build the dashboard assets (`public/build`) and the widget (`public/pilgrim.js`) |
 | `php artisan migrate` | Run the migrations |
 | `php artisan db:seed` | Add example data |
+| `bash tests/docker/image-test.sh feedbackpilgrim:test 1.2.3` | Start an image that you built with `--build-arg APP_VERSION=1.2.3`, and make sure that the app works. It needs Docker and `jq`. |
+| `bash tests/docker/upgrade-test.sh feedbackpilgrim:test 1.2.3` | Upgrade an install from the last release to your image, and make sure that the data works. |
 | `shellcheck install.sh` | Check the installer script. Then run `bash install.sh --dry-run` to see each docker command. |
 | `bash tests/install/installer-test.sh` | Run the installer tests. They use stub commands, so they need no Docker. |
 | `composer api-docs` | Make `public/docs/openapi.json` and the Postman files again from `docs/api/openapi.yaml` |
@@ -156,6 +158,8 @@ Playwright starts the app for the tests. First it writes `.env.e2e` from `.env.e
 - To use a fixed port, set `E2E_PORT`.
 - If `bootstrap/cache/config.php` exists, the run stops. Run `php artisan config:clear`, then run the tests again.
 - The tests block each request to a host that is not the test server. Mail goes to the log.
+- `accessibility.spec.ts` runs axe on the public pages, the login, the setup and the dashboard, at desktop width and at phone width. When you add a page, add its path to this file. When axe finds a fault, correct it. If a fault must stay, name its rule, its element and the reason in the call of `expectAccessible`.
+- Playwright starts a second server with an empty database for the setup page. To use a fixed port for it, set `E2E_SETUP_PORT`.
 - The specs use role, label and text selectors. They wait for the page load event before they type, because Vue renders the page again when it mounts.
 
 ## Commits and pull requests

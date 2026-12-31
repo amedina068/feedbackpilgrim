@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Events\PostCompletedEvent;
+use App\Models\Board;
 use App\Models\Client;
 use App\Models\Contact;
 use App\Models\Post;
@@ -147,6 +148,22 @@ class StageManagementTest extends TestCase
         }
     }
 
+    public function test_board_move_endpoint_returns_only_the_posts_of_the_same_board(): void
+    {
+        $client = Client::factory()->create();
+        $user = $this->actingAdmin($client);
+        $otherBoard = Board::query()->create(['client_id' => $client->id, 'name' => 'Bugs', 'slug' => 'bugs', 'position' => 2]);
+        $post = Post::factory()->create(['client_id' => $client->id, 'archived_at' => null]);
+        Post::factory()->create(['client_id' => $client->id, 'board_id' => $otherBoard->id, 'archived_at' => null]);
+        $planned = Stage::query()->where('client_id', $client->id)->ofType(Stage::TYPE_PLANNED)->first();
+
+        $response = $this->actingAs($user)
+            ->patchJson("/posts/{$post->id}/stage", ['stage_id' => $planned->id, 'position' => 0])
+            ->assertOk();
+
+        $this->assertSame([$post->id], $response->collect('data.*.posts.*.id')->all());
+    }
+
     public function test_board_move_endpoint_updates_stage_position_and_completes(): void
     {
         Event::fake([PostCompletedEvent::class]);
@@ -155,7 +172,8 @@ class StageManagementTest extends TestCase
         $complete = $client->stages()->ofType(Stage::TYPE_COMPLETE)->first();
         $user = $this->actingAdmin($client);
 
-        $post = Post::factory()->create(['client_id' => $client->id, 'status' => Post::STATUS_PENDING]);
+        $post = Post::factory()->create(['client_id' => $client->id, 'status' => Post::STATUS_PENDING, 'archived_at' => null]);
+        Post::factory()->count(2)->create(['client_id' => $client->id, 'status' => Post::STATUS_COMPLETED, 'archived_at' => null]);
 
         $this->actingAs($user)
             ->patchJson("/posts/{$post->id}/stage", ['stage_id' => $complete->id, 'position' => 2])

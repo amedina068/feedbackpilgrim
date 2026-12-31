@@ -43,7 +43,7 @@
                 @enderror
             </div>
 
-            <button type="submit" class="rounded-md bg-fp-accent px-3 py-2 text-sm font-semibold text-white hover:bg-fp-accent focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Save project</button>
+            <button type="submit" class="rounded-md bg-fp-accent-strong px-3 py-2 text-sm font-semibold text-white hover:bg-fp-accent-strong-hover focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Save project</button>
         </form>
     </div>
 </x-settings.layout>

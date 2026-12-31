@@ -11,6 +11,7 @@
                 <div>
                     <h1 class="text-3xl font-semibold tracking-tight text-fp-hi">{{ $activeBoard->name }}</h1>
                     <p class="mt-1 text-sm text-fp-mid">Drag posts between statuses to update their stage.</p>
+                    <p class="mt-1 text-sm text-fp-mid">When a post moves to another status, its author and the contacts who voted for it get an email.</p>
                 </div>
                 <a href="{{ route('boards.index') }}" class="text-sm font-medium text-fp-accent hover:text-fp-accent">Manage boards</a>
             </div>
@@ -21,7 +22,7 @@
                         <a href="{{ route('board.index', ['board' => $board->id]) }}"
                            @class([
                                'rounded-full px-3 py-1.5 text-sm font-medium',
-                               'bg-fp-accent text-white' => $board->id === $activeBoard->id,
+                               'bg-fp-accent-strong text-white' => $board->id === $activeBoard->id,
                                'bg-fp-surface text-fp-mid ring-1 ring-inset ring-white/10 hover:bg-fp-surface' => $board->id !== $activeBoard->id,
                            ])>
                             {{ $board->name }}
@@ -39,9 +40,9 @@
                             <form action="/stages/{{ $stage->id }}" method="POST" class="flex flex-wrap items-center gap-2">
                                 @csrf
                                 @method('PATCH')
-                                <input type="text" aria-label="Status name" name="name" value="{{ $stage->name }}" class="w-40 rounded-md border-0 py-1.5 text-sm text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent" required>
+                                <input type="text" aria-label="Status name" name="name" value="{{ $stage->name }}" class="w-40 rounded-md border-0 py-1.5 text-sm bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent" required>
                                 <input type="color" aria-label="Status color" name="color" value="{{ $stage->color }}" class="h-8 w-10 rounded-md border border-white/10 p-0.5">
-                                <select name="type" aria-label="Status type" class="rounded-md border-0 py-1.5 pl-3 pr-8 text-sm text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent">
+                                <select name="type" aria-label="Status type" class="rounded-md border-0 py-1.5 pl-3 pr-8 text-sm bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent">
                                     @foreach (\App\Models\Stage::TYPES as $type)
                                         <option value="{{ $type }}" @selected($stage->type === $type)>{{ ucfirst($type) }}</option>
                                     @endforeach
@@ -63,9 +64,9 @@
 
                     <form action="/stages" method="POST" class="flex flex-wrap items-center gap-2 pt-4">
                         @csrf
-                        <input type="text" name="name" aria-label="New status name" placeholder="New status" class="w-40 rounded-md border-0 py-1.5 text-sm text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-fp-accent" required>
+                        <input type="text" name="name" aria-label="New status name" placeholder="New status" class="w-40 rounded-md border-0 py-1.5 text-sm bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-fp-accent" required>
                         <input type="color" name="color" aria-label="New status color" value="#94a3b8" class="h-8 w-10 rounded-md border border-white/10 p-0.5">
-                        <select name="type" aria-label="New status type" class="rounded-md border-0 py-1.5 pl-3 pr-8 text-sm text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent">
+                        <select name="type" aria-label="New status type" class="rounded-md border-0 py-1.5 pl-3 pr-8 text-sm bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent">
                             @foreach (\App\Models\Stage::TYPES as $type)
                                 <option value="{{ $type }}">{{ ucfirst($type) }}</option>
                             @endforeach
@@ -75,7 +76,7 @@
                             <input type="checkbox" name="show_on_roadmap" value="1" class="h-4 w-4 rounded-sm border-white/10 text-fp-accent focus:ring-fp-accent">
                             Roadmap
                         </label>
-                        <button type="submit" class="rounded-md bg-fp-accent px-2.5 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent">Add status</button>
+                        <button type="submit" class="rounded-md bg-fp-accent-strong px-2.5 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent-strong-hover">Add status</button>
                     </form>
                 </div>
             </details>

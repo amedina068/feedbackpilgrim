@@ -4,7 +4,7 @@
         <div class="overflow-hidden bg-fp-surface sm:rounded-lg">
           <div class="px-4 py-6 sm:px-6">
             <div class="flex justify-between items-baseline">
-              <h3 class="text-base font-semibold leading-7 text-fp-hi">Create Post</h3>
+              <h1 class="text-base font-semibold leading-7 text-fp-hi">Create Post</h1>
             </div>
           </div>
           <div class="border-t border-white/5">
@@ -40,7 +40,7 @@
                   </div>
                   <div class="max-w-4xl">
                     <x-base.label for="title">Tags</x-base.label>
-                    <div class="grid grid-cols-4 mt-2 gap-x-4 gap-y-4 w-full">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 mt-2 wrap-break-word gap-x-4 gap-y-4 w-full">
                       @forelse($tags as $tag)
                       <div class="flex items-start gap-x-3">
                         <input id="tags-{{ $tag->id }}" aria-describedby="tags-description" name="tags[]" type="checkbox" value="{{ $tag->id }}" class="mt-1 size-4 shrink-0 rounded-sm border-white/10 text-fp-accent focus:ring-fp-accent">
@@ -49,7 +49,7 @@
                         </div>
                       </div>
                       @empty
-                      <div class="col-span-4">
+                      <div class="col-span-full">
                         <p class="text-sm text-fp-mid">
                           <span>You have no tags. </span>
                           <a href="/tags/create" class="hover:underline font-semibold text-fp-hi">Create a tag</a>
@@ -61,7 +61,7 @@
                 </div>
                 <div class="px-4 md:px-6 py-6 flex justify-end sm:px-6 space-x-2">
                   <a href="/posts" class="rounded-md bg-fp-surface px-2.5 py-1.5 text-sm font-semibold text-fp-hi ring-1 ring-inset ring-white/10 hover:bg-fp-surface">Cancel</a>
-                  <button type="submit" class="rounded-md bg-fp-accent px-2.5 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Save</button>
+                  <button type="submit" class="rounded-md bg-fp-accent-strong px-2.5 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent-strong-hover focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Save</button>
                 </div>
               </div>
             </form>

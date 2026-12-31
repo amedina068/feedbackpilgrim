@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Support\SlackNotifier;
 use App\Support\WebhookDispatcher;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -65,6 +66,20 @@ class Post extends Model implements HasMedia
     public function scopeForBoard($query, $boardId): void
     {
         $query->when($boardId, fn ($query) => $query->where('board_id', $boardId));
+    }
+
+    /**
+     * The posts of one board as its kanban columns show them. A post that
+     * never had a place in a column comes first.
+     *
+     * @param  Builder<Post>  $query
+     */
+    public function scopeOnKanban(Builder $query, ?int $boardId): void
+    {
+        $query->where('board_id', $boardId)
+            ->whereNull('archived_at')
+            ->orderBy('stage_position')
+            ->orderBy('id');
     }
 
     public function tags(): MorphToMany

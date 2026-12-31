@@ -15,7 +15,7 @@ describe('TopContactsList', () => {
   it('ranks the contacts and links each one to its contact page', () => {
     const wrapper = mount(TopContactsList, { props: { contacts, title: 'Top logins', type: 'logins' } })
 
-    expect(wrapper.find('h3').text()).toBe('Top logins')
+    expect(wrapper.find('h2').text()).toBe('Top logins')
     expect(rows(wrapper)).toHaveLength(2)
     expect(rows(wrapper)[0].find('a').attributes('href')).toBe('/contacts/7')
     expect(rows(wrapper)[0].text()).toContain('Top Customer')

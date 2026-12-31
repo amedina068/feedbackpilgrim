@@ -174,6 +174,9 @@ This is an automated email, but we\'re always here to help if you need assistanc
         return $this->hasMany(Testimonial::class);
     }
 
+    /**
+     * @return HasOne<SendingDomain, $this>
+     */
     public function sendingDomain(): HasOne
     {
         return $this->hasOne(SendingDomain::class);

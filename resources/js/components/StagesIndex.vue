@@ -18,9 +18,9 @@
                         class="size-2.5 shrink-0 rounded-full"
                         :style="{ backgroundColor: stage.color }"
                     ></span>
-                    <h3 class="text-sm font-semibold text-fp-hi">
+                    <h2 class="text-sm font-semibold text-fp-hi">
                         {{ stage.name }}
-                    </h3>
+                    </h2>
                     <span
                         class="ml-auto rounded-full bg-fp-surface px-2 py-0.5 text-xs font-medium text-fp-low ring-1 ring-inset ring-white/10"
                     >
@@ -31,7 +31,7 @@
                     :list="stage.posts"
                     group="post"
                     tag="ul"
-                    class="flex min-h-32 flex-1 flex-col gap-2 px-3 pb-3"
+                    class="flex min-h-32 flex-1 flex-col gap-2 px-3 pb-3 wrap-anywhere"
                     :class="[
                         !stage.posts.length
                             ? 'rounded-lg border border-dashed border-white/10'
@@ -45,20 +45,20 @@
                         <li
                             class="cursor-grab rounded-lg bg-fp-surface p-3 ring-1 ring-white/10 transition hover:ring-white/10 active:cursor-grabbing"
                         >
-                            <h4 class="text-sm font-semibold text-fp-hi">
+                            <h3 class="text-sm font-semibold text-fp-hi">
                                 <a
                                     :href="`/posts/${post.id}`"
                                     class="hover:text-fp-accent"
                                     >{{ post.title }}</a
                                 >
-                            </h4>
+                            </h3>
                             <p class="mt-1 line-clamp-2 text-sm text-fp-mid">
                                 {{ post.content }}
                             </p>
                             <div
                                 class="mt-3 flex items-center justify-between text-xs text-fp-low"
                             >
-                                <span>{{ post.created_at }}</span>
+                                <time :datetime="post.created_at">{{ formatDate(post.created_at) }}</time>
                                 <span
                                     class="inline-flex items-center gap-1 font-medium text-fp-low"
                                 >
@@ -103,6 +103,9 @@ const drag = ref(false);
 const loading = ref(false);
 const moveError = ref(null);
 let stagesBeforeDrag = null;
+
+const formatDate = (date) =>
+    new Date(date).toLocaleDateString("en", { dateStyle: "medium" });
 
 const rememberStages = () => {
     stagesBeforeDrag = snapshotStages(stagesList.value);

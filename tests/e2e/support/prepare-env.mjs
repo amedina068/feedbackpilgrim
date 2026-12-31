@@ -26,10 +26,12 @@ if (existsSync(resolve(root, 'bootstrap/cache/config.php'))) {
 }
 
 const database = resolve(root, 'database/e2e.sqlite');
+// The database of the second test server. It has the tables and no user.
+const setupDatabase = resolve(root, 'database/e2e-setup.sqlite');
 
 const overrides = {
     APP_ENV: 'e2e',
-    APP_KEY: `base64:${randomBytes(32).toString('base64')}`,
+    APP_KEY: process.env.E2E_APP_KEY ?? `base64:${randomBytes(32).toString('base64')}`,
     APP_DEBUG: 'true',
     // The debug bar covers the bottom of the page and blocks clicks there.
     DEBUGBAR_ENABLED: 'false',
@@ -81,5 +83,6 @@ for (const key of pending) {
 
 writeFileSync(resolve(root, '.env.e2e'), lines.join('\n'));
 writeFileSync(database, '');
+writeFileSync(setupDatabase, '');
 
-console.log(`Wrote .env.e2e and an empty ${database}.`);
+console.log(`Wrote .env.e2e, an empty ${database} and an empty ${setupDatabase}.`);

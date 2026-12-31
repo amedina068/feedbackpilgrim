@@ -1,4 +1,6 @@
 <x-iframe-layout>
+    <x-slot:title>Roadmap</x-slot:title>
+
     <div class="p-4 sm:p-6">
         @if ($boards->count() > 1)
             <div class="mb-6 flex flex-wrap gap-2">
@@ -18,8 +20,8 @@
                 <section>
                     <header class="flex items-center gap-2 border-b border-gray-950/10 pb-2.5">
                         <span class="size-2.5 shrink-0 rounded-full" style="background-color: {{ $stage->color }}"></span>
-                        <h3 class="text-sm font-semibold text-gray-900">{{ $stage->name }}</h3>
-                        <span class="ml-auto rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500">{{ $stage->posts->count() }}</span>
+                        <h2 class="text-sm font-semibold text-gray-900">{{ $stage->name }}</h2>
+                        <span class="ml-auto rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">{{ $stage->posts->count() }}</span>
                     </header>
 
                     <ul role="list" class="mt-4 space-y-3">

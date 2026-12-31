@@ -7,7 +7,7 @@
         <div class="py-6">
           <div>
             <label for="sort_by" class="block text-sm font-medium leading-6 text-fp-hi">Sort</label>
-            <select id="sort_by" name="sort_by" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent sm:text-sm sm:leading-6">
+            <select id="sort_by" name="sort_by" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent sm:text-sm sm:leading-6">
               <option @selected((request()->sort_by ?? 'created_at__DESC') == 'created_at__DESC') value="created_at__DESC">Newest</option>
               <option @selected(request()->sort_by == 'created_at__ASC') value="created_at__ASC">Oldest</option>
               <option @selected(request()->sort_by == 'votes_count__DESC') value="votes_count__DESC">Most voted</option>
@@ -67,9 +67,9 @@
                       </div>
                     </div>
                     <div>
-                        <h3 class="mt-2 text-lg text-fp-hi font-semibold">
+                        <h2 class="mt-2 text-lg text-fp-hi font-semibold">
                             {{$releaseNote->title }}
-                        </h3>
+                        </h2>
                         <p class="text-sm mt-1 text-fp-mid mt max-w-6xl">{{ Str::limit(trim(strip_tags(Str::markdown($releaseNote->content ?? ''))), 200) }}</p>
                     </div>
                     @if($releaseNote->tags->count())

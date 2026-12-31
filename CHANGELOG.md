@@ -21,10 +21,25 @@ This file lists the changes to the code for each release. The release notes for 
 ### Fixed
 
 - In each list of the public API, `next_page_url` and the other page links keep `per_page`, the filters and the order. Before, the links had only the page number, so an export that followed them lost records. When more records have the same sort value, each record is on one page only.
+- `fp:status` shows the version of the Docker image, for example `0.2.0`. Before, it showed `1.0.0+no-version-set`. An image that you build from a clone shows `dev`.
 - The installer shows the error of Docker when the image download fails. When your user could not use the Docker socket, the installer said that the daemon did not answer.
+- The kanban board at `/board` shows its columns and posts. Before, the page was empty below **Manage statuses**.
+- When you move a post on the kanban board, the board keeps only its own posts. Before, the server also sent the posts of the other boards.
+- The kanban board saves the order of the posts in a column. Before, a post that you dropped between other posts went to the end of the column.
+- The kanban board hides archived posts, as the post list does.
+- The kanban board says who gets an email when a post moves to another status. The emails do not change.
 - A **Log out** button in the dashboard sidebar and in the mobile menu. Before, the dashboard had no way to end the session.
+- On a phone, the tags of the post form no longer cover each other. Before, a tap on the end of a tag name could check the next tag.
+- On a phone, a long word or a long URL wraps in the post list and on the post page, in the dashboard and on the public site. Before, the page became wider than the screen.
 - A new post without a board goes to the first public board. Before, a contact post from the public site or the widget went to a private board when that board came first. If no board is public, the post goes to the first board, and the contact goes back to the post list.
+- The menu on the page of a post changes the status and archives the post, with a mouse and with the keyboard. Before, the menu closed and nothing happened.
+- **Show completed** in the menu of the public posts page works, and it changes to **Hide completed**. Before, the menu closed and the list did not change.
 - The status badge on the public posts list, the home page and the post page shows the name of the stage of the post. Before, a post in the "Planned" stage showed "In Progress", and a post in the "Complete" stage showed "Shipped". A post in an open or a closed stage shows no badge, as before.
+- The form fields of the dashboard have a dark background. Before, some fields showed light text on a white background, for example the filters, the board names and the notes.
+- The content of posts, release notes and notes in the dashboard has light text. Before, the text was dark gray on a dark background.
+- The dashboard, the public site, the login, the setup, the documentation and the widget pass the automatic accessibility checks of axe for WCAG 2.2 AA. The changes include the contrast of small text and of buttons, the order of the headings, the names of form fields, and keyboard access to long code blocks.
+- The API reference, the testimonials and the instance users no longer scroll to the side on a phone.
+- A testimonial without a title has a heading with the name of its author.
 
 ## [0.1.0] - 2026-11-25
 

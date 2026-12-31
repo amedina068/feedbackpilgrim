@@ -12,7 +12,7 @@
           @endif
           <div>
             <label for="sort_by" class="block text-sm font-medium leading-6 text-fp-hi">Sort</label>
-            <select id="sort_by" name="sort_by" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent sm:text-sm sm:leading-6">
+            <select id="sort_by" name="sort_by" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent sm:text-sm sm:leading-6">
               <option @selected((request()->sort_by ?? 'created_at__DESC') == 'created_at__DESC') value="created_at__DESC">Newest</option>
               <option @selected(request()->sort_by == 'created_at__ASC') value="created_at__ASC">Oldest</option>
               <option @selected(request()->sort_by == 'votes_count__DESC') value="votes_count__DESC">Most Voted</option>
@@ -101,7 +101,7 @@
               name="search" 
               type="search" 
               placeholder="Search posts..." 
-              class="block w-full rounded-md border-0 py-2 pl-4 pr-12 text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-inset focus:ring-fp-accent sm:text-sm sm:leading-6" 
+              class="block w-full rounded-md border-0 py-2 pl-4 pr-12 bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 placeholder:text-fp-low focus:ring-2 focus:ring-inset focus:ring-fp-accent sm:text-sm sm:leading-6"
               value="{{ request()->search }}"
             >
             <button type="submit" class="absolute inset-y-0 right-0 flex items-center pr-3">
@@ -121,7 +121,7 @@
               <div>
                   <ul role="list" class="divide-y divide-white/5 overflow-hidden">
                     @forelse($posts as $post)
-                      <li class="relative gap-x-6">
+                      <li class="relative gap-x-6 wrap-break-word">
                         <a href="/posts/{{ $post->id }}" class="block p-4 hover:bg-fp-surface sm:px-6">
                           <div class="md:flex md:items-center md:justify-between">
                             <div>
@@ -138,9 +138,9 @@
                               </div>
                               <div>
                                 <div class="mt-2 md:flex md:items-center md:space-x-2">
-                                  <h3 class="text-base text-fp-hi font-semibold">
+                                  <h2 class="text-base text-fp-hi font-semibold">
                                     {{$post->title }}
-                                  </h3>
+                                  </h2>
                                   @if($post->inProgress())
                                     <span class="inline-flex items-center gap-x-1.5 rounded-full px-1.5 py-0.5 text-xs font-medium text-fp-accent">
                                       <svg class="h-1.5 w-1.5 fill-fp-accent" viewBox="0 0 6 6" aria-hidden="true">

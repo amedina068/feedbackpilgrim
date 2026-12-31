@@ -36,6 +36,9 @@ class Stage extends Model
         'show_on_roadmap' => 'boolean',
     ];
 
+    /**
+     * @return HasMany<Post, $this>
+     */
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class);

@@ -24,16 +24,16 @@
         <div class="">
           <div class="">
             <div>
-              <ul role="list" class="divide-y mt-8 divide-white/5 overflow-hidden">
+              <div class="divide-y mt-8 divide-white/5 overflow-hidden">
                 <div class="bg-fp-surface px-4 py-4 sm:px-6">
                   <div class="flex flex-wrap items-baseline justify-between sm:flex-nowrap">
                     <div class="flex space-x-2 items-center">
                       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.25" stroke="currentColor" class="w-6 text-fp-low h-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                       </svg>
-                      <h3 class="text-lg font-semibold leading-7 text-fp-hi">
+                      <h2 class="text-lg font-semibold leading-7 text-fp-hi">
                         Posts
-                      </h3>
+                      </h2>
                     </div>
                   </div>
                 </div>
@@ -83,7 +83,7 @@
                       </li>
                     @endforelse
                   </ul>
-              </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -95,9 +95,9 @@
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.25" stroke="currentColor" class="w-6 text-fp-low h-6">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                         </svg>
-                        <h3 class="text-lg font-semibold leading-7 text-fp-hi">
+                        <h2 class="text-lg font-semibold leading-7 text-fp-hi">
                           Contacts
-                        </h3>
+                        </h2>
                       </div>
                     </div>
                   </div>

@@ -6,7 +6,7 @@
         'lost' => ['Verification lost', 'bg-fp-warning/10 text-fp-warning ring-fp-warning/20'],
         'failed' => ['Failed', 'bg-fp-danger/10 text-fp-danger ring-fp-danger/20'],
     ][$state] ?? null;
-    $primaryButton = 'rounded-md bg-fp-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent';
+    $primaryButton = 'rounded-md bg-fp-accent-strong px-3 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent-strong-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent';
 @endphp
 
 <x-settings.layout active="email">
@@ -103,7 +103,7 @@
                     </div>
                     {{-- The initial From preview. Keep this formula in step with the oninput handler on the form. --}}
                     <p class="text-sm text-fp-mid">From: <output v-pre for="domain sender_local_part" data-name="{{ $mailSender->name }}" class="break-all font-mono text-fp-hi">{{ $mailSender->name }} &lt;{{ strtolower(old('sender_local_part') ?: 'feedback').'@'.strtolower(old('domain') ?: 'example.com') }}&gt;</output></p>
-                    <button type="submit" class="rounded-md bg-fp-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Connect domain</button>
+                    <button type="submit" class="rounded-md bg-fp-accent-strong px-3 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent-strong-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fp-accent">Connect domain</button>
                 </form>
             </section>
         @endif

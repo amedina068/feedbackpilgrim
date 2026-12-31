@@ -13,13 +13,13 @@
             <form action="{{ route('posts-vote.store', $post->id) }}" method="POST" class="mt-6 flex flex-wrap items-center gap-3">
                 @csrf
                 <label for="contact_id" class="sr-only">Contact</label>
-                <select id="contact_id" name="contact_id" class="w-64 rounded-md border-0 py-1.5 pl-3 pr-8 text-sm text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent" required>
+                <select id="contact_id" name="contact_id" class="w-64 rounded-md border-0 py-1.5 pl-3 pr-8 text-sm bg-fp-surface text-fp-hi ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-fp-accent" required>
                     <option value="">Add a vote on behalf of…</option>
                     @foreach ($contacts as $contact)
                         <option value="{{ $contact->id }}">{{ $contact->name ?? $contact->email }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="rounded-md bg-fp-accent px-2.5 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent">Add vote</button>
+                <button type="submit" class="rounded-md bg-fp-accent-strong px-2.5 py-1.5 text-sm font-semibold text-white hover:bg-fp-accent-strong-hover">Add vote</button>
             </form>
 
             <ul role="list" class="mt-6 divide-y divide-white/10">

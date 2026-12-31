@@ -53,6 +53,7 @@ const pilgrim = payload => {
           var iframe = document.createElement('iframe');
           iframe.setAttribute('src', data.releaseNotes.url);
           iframe.setAttribute('id', 'pilgrim-release-notes-iframe');
+          iframe.setAttribute('title', 'Release notes');
           iframe.style.width = '100%';
           iframe.style.zIndex = 2147483647;
           iframe.style.height = '100%';
@@ -87,6 +88,7 @@ const pilgrim = payload => {
         var testimonialsIframe = document.createElement('iframe');
         testimonialsIframe.setAttribute('src', data.testimonials.url);
         testimonialsIframe.setAttribute('id', 'pilgrim-testimonials-iframe');
+        testimonialsIframe.setAttribute('title', 'Testimonial');
         testimonialsIframe.style.width = '100%';
         testimonialsIframe.style.zIndex = 2147483647;
         testimonialsIframe.style.height = '100%';
