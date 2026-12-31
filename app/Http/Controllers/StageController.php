@@ -28,9 +28,8 @@ class StageController extends Controller
             ->where('client_id', $request->attributes->get('fp_client_id'))
             ->orderBy('position')
             ->with(['posts' => fn ($query) => $query
-                ->where('board_id', $activeBoard->id)
-                ->withCount('votes')
-                ->orderBy('stage_position')])
+                ->onKanban($activeBoard->id)
+                ->withCount('votes')])
             ->get();
 
         return view('stages.index', compact('stages', 'boards', 'activeBoard'));
